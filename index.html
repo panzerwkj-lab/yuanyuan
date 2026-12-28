@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>宏味指南 · 武陵食录 · 缘缘庄</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 中式衬线字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cinnabar: '#9E2A2B',      // 朱砂红
+            palace: '#7A1C1C',        // 宫墙深红
+            gold: '#D4AF37',          // 流光赤金
+            goldLight: '#F3DF9B',     // 浅金高光
+            paper: '#FBF7F0',         // 宣纸米白
+            paperDark: '#F0E6D2',     // 陈年宣纸
+            ink: '#2C221E',           // 徽墨深褐
+            inkMuted: '#6B5B53'       // 淡墨灰褐
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Songti SC"', '"STSong"', '"SimSun"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全局宣纸纹理与基础字体 */
+    body {
+      background-color: #FBF7F0;
+      color: #2C221E;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      background-image:
+        radial-gradient(rgba(158, 42, 43, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    /* 传统回纹边框装饰 */
+    .huiwen-border {
+      border: 2px solid #9E2A2B;
+      box-shadow: inset 0 0 0 3px #FBF7F0, inset 0 0 0 4.5px #D4AF37, 0 8px 24px -6px rgba(122, 28, 28, 0.14);
+      position: relative;
+    }
+
+    .huiwen-top-strip {
+      height: 8px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #D4AF37 0px, #D4AF37 6px,
+        #7A1C1C 6px, #7A1C1C 8px,
+        #D4AF37 8px, #D4AF37 14px,
+        #9E2A2B 14px, #9E2A2B 20px
+      );
+      opacity: 0.9;
+    }
+
+    /* 红色方印标签 */
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #9E2A2B;
+      color: #9E2A2B;
+      background-color: rgba(158, 42, 43, 0.06);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(158, 42, 43, 0.18);
+    }
+
+    .seal-solid {
+      background-color: #9E2A2B;
+      color: #FBF7F0;
+      border: 1px solid #D4AF37;
+      box-shadow: 0 2px 6px rgba(122, 28, 28, 0.28);
+    }
+
+    /* 四角祥云角花定位 */
+    .corner-ornament {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      color: #D4AF37;
+      z-index: 2;
+    }
+    .corner-tl { top: 4px; left: 4px; }
+    .corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .corner-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+    /* 唱片旋转动画 */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spinning {
+      animation: vinylSpin 10s linear infinite;
+    }
+    .spinning-paused {
+      animation-play-state: paused;
+    }
+
+    /* 卷轴弹窗进场动画 */
+    @keyframes scrollUnfurl {
+      0% { opacity: 0; transform: scaleY(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+    .animate-unfurl {
+      animation: scrollUnfurl 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 自定义滑块样式（进度条与音量） */
+    input[type="range"].guofeng-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+      height: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].guofeng-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #D4AF37;
+      border: 1.5px solid #7A1C1C;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].guofeng-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+    input[type="range"].guofeng-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #D4AF37;
+      border: 1.5px solid #7A1C1C;
+      cursor: pointer;
+    }
+
+    /* 隐藏横向滚动条但保留滚动 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-cinnabar selection:text-paper pb-24 sm:pb-20">
+
+  <!-- 原生循环背景音频（同目录 ./Remix.m4a，完全移除 Web Audio 兜底） -->
+  <audio id="bgm-audio" src="./Remix.m4a" preload="auto" loop playsinline></audio>
+
+  <!-- 固定水墨远山与竹影烟雨 SVG 背景 -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-35">
+    <svg class="w-full h-full" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+      <!-- 远山层叠 -->
+      <path d="M0,640 Q220,500 460,590 T960,540 T1440,610 L1440,900 L0,900 Z" fill="#E6D7C3" opacity="0.55"/>
+      <path d="M0,710 Q310,590 620,680 T1240,630 T1440,690 L1440,900 L0,900 Z" fill="#DAC5AA" opacity="0.45"/>
+      <!-- 左侧竹影 -->
+      <g stroke="#7A1C1C" stroke-opacity="0.16" fill="#7A1C1C" fill-opacity="0.10">
+        <path d="M60,900 Q72,620 48,260" stroke-width="4" fill="none"/>
+        <path d="M115,900 Q105,680 135,380" stroke-width="3" fill="none"/>
+        <path d="M55,440 Q10,415 -10,430 Q25,445 55,440 Z"/>
+        <path d="M58,410 Q100,375 135,390 Q95,412 58,410 Z"/>
+        <path d="M122,520 Q168,490 205,505 Q162,525 122,520 Z"/>
+        <path d="M118,480 Q78,448 52,462 Q84,485 118,480 Z"/>
+        <path d="M64,310 Q24,280 0,295 Q34,315 64,310 Z"/>
+      </g>
+      <!-- 右侧竹影与红叶意象 -->
+      <g stroke="#9E2A2B" stroke-opacity="0.14" fill="#9E2A2B" fill-opacity="0.09">
+        <path d="M1370,900 Q1350,600 1390,220" stroke-width="4.5" fill="none"/>
+        <path d="M1378,340 Q1320,305 1280,320 Q1328,342 1378,340 Z"/>
+        <path d="M1372,420 Q1425,385 1455,400 Q1415,425 1372,420 Z"/>
+        <path d="M1364,530 Q1310,498 1275,515 Q1320,535 1364,530 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 顶部传统回纹金边 -->
+  <div class="huiwen-top-strip sticky top-0 z-40"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-[8px] z-40 bg-palace/95 backdrop-blur-md text-paper border-b-2 border-gold shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 品牌标识 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded bg-cinnabar border-2 border-gold flex items-center justify-center shadow-inner shrink-0">
+          <span class="text-goldLight font-black text-lg sm:text-xl leading-none">宏</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black tracking-widest text-goldLight leading-tight">宏味指南</h1>
+            <span class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded-sm bg-cinnabar border border-gold/60 text-goldLight tracking-wider">武陵官方食录</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-paper/80 tracking-[0.2em]">武陵食录 · 缘缘庄</p>
+        </div>
+      </div>
+
+      <!-- 区域切换 & 搜索栏 -->
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="relative shrink-0">
+          <select id="region-select" aria-label="选择武陵区域"
+            class="appearance-none bg-cinnabar/90 text-goldLight border border-gold/70 rounded px-2.5 pr-7 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1 focus:ring-gold cursor-pointer">
+            <option value="武陵城 · 缘缘水榭">武陵城 · 缘缘水榭</option>
+            <option value="武陵城 · 烟雨长街">武陵城 · 烟雨长街</option>
+            <option value="天师桩 · 听竹苑">天师桩 · 听竹苑</option>
+            <option value="清波渡 · 舟行市">清波渡 · 舟行市</option>
+          </select>
+          <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-gold text-[10px]">▼</span>
+        </div>
+
+        <div class="relative flex-1 sm:w-60">
+          <input id="search-input" type="text" placeholder="寻觅菜品、茶饮或食客评语..."
+            class="w-full bg-paper/95 text-ink placeholder-inkMuted/70 border border-gold/70 rounded pl-8 pr-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+          <svg class="w-4 h-4 text-cinnabar absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容容器 -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6 sm:space-y-8">
+
+    <!-- 店铺详情主卡片 -->
+    <section class="huiwen-border bg-paper/95 rounded-sm p-4 sm:p-7">
+      <!-- 四角祥云角花 -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h14v2H4v12H2V2zm4 4h8v2H8v6H6V6z"/></svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h14v2H4v12H2V2zm4 4h8v2H8v6H6V6z"/></svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h14v2H4v12H2V2zm4 4h8v2H8v6H6V6z"/></svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h14v2H4v12H2V2zm4 4h8v2H8v6H6V6z"/></svg>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- 左侧：店铺风貌国风 SVG 画卷 -->
+        <div class="lg:col-span-5 relative rounded-sm overflow-hidden border-2 border-gold shadow-md bg-palace">
+          <svg viewBox="0 0 600 360" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7A1C1C"/>
+                <stop offset="55%" stop-color="#B5493E"/>
+                <stop offset="100%" stop-color="#F3DF9B"/>
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9A86A" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#5C1818" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="360" fill="url(#skyGrad)"/>
+            <!-- 明月与云纹 -->
+            <circle cx="480" cy="88" r="42" fill="#FBF7F0" opacity="0.92"/>
+            <path d="M60,110 Q120,85 180,108 T300,100" fill="none" stroke="#F3DF9B" stroke-width="2" opacity="0.4"/>
+            <!-- 远山 -->
+            <path d="M0,220 Q120,140 260,200 T520,165 L600,190 L600,260 L0,260 Z" fill="#5A1515" opacity="0.65"/>
+            <!-- 缘缘庄水榭重檐飞角 -->
+            <g transform="translate(80, 118)">
+              <!-- 屋檐 -->
+              <path d="M-15,55 Q220,-10 455,55 L425,68 L15,68 Z" fill="#2C1615" stroke="#D4AF37" stroke-width="2"/>
+              <path d="M25,18 Q220,-35 415,18 L395,28 L45,28 Z" fill="#3B1D1B" stroke="#D4AF37" stroke-width="1.8"/>
+              <!-- 廊柱与木栏 -->
+              <rect x="45" y="68" width="350" height="82" fill="#7A1C1C" opacity="0.92"/>
+              <rect x="75" y="75" width="75" height="60" fill="#F3DF9B" opacity="0.82"/>
+              <rect x="182" y="75" width="75" height="60" fill="#F3DF9B" opacity="0.82"/>
+              <rect x="290" y="75" width="75" height="60" fill="#F3DF9B" opacity="0.82"/>
+              <!-- 窗棂 -->
+              <g stroke="#7A1C1C" stroke-width="2" opacity="0.7">
+                <line x1="112" y1="75" x2="112" y2="135"/><line x1="75" y1="105" x2="150" y2="105"/>
+                <line x1="220" y1="75" x2="220" y2="135"/><line x1="182" y1="105" x2="257" y2="105"/>
+                <line x1="327" y1="75" x2="327" y2="135"/><line x1="290" y1="105" x2="365" y2="105"/>
+              </g>
+              <!-- 牌匾：缘缘庄 -->
+              <rect x="165" y="38" width="110" height="32" rx="3" fill="#2C1615" stroke="#D4AF37" stroke-width="2"/>
+              <text x="220" y="60" text-anchor="middle" fill="#F3DF9B" font-size="18" font-weight="bold" letter-spacing="4">缘缘庄</text>
+              <!-- 宫灯 -->
+              <circle cx="52" cy="88" r="10" fill="#D4AF37" stroke="#9E2A2B" stroke-width="1.5"/>
+              <circle cx="388" cy="88" r="10" fill="#D4AF37" stroke="#9E2A2B" stroke-width="1.5"/>
+            </g>
+            <!-- 水面倒影 -->
+            <rect x="0" y="268" width="600" height="92" fill="url(#waterGrad)"/>
+            <g stroke="#F3DF9B" stroke-opacity="0.35" stroke-width="1.5">
+              <line x1="120" y1="292" x2="260" y2="292"/>
+              <line x1="310" y1="312" x2="490" y2="312"/>
+              <line x1="90" y1="335" x2="210" y2="335"/>
+            </g>
+            <!-- 左上角印章 -->
+            <rect x="18" y="18" width="76" height="24" rx="2" fill="#9E2A2B" stroke="#D4AF37"/>
+            <text x="56" y="34" text-anchor="middle" fill="#FBF7F0" font-size="11" letter-spacing="2">武陵老字号</text>
+          </svg>
+        </div>
+
+        <!-- 右侧：店铺核心信息 -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <h2 class="text-2xl sm:text-3xl font-black text-palace tracking-wider">缘缘庄</h2>
+                <span class="seal-badge text-[11px] px-2 py-0.5">宏味必食</span>
+                <span class="seal-badge text-[11px] px-2 py-0.5">武陵雅宴</span>
+              </div>
+              <p id="current-region-desc" class="text-xs sm:text-sm text-inkMuted">临水而建 · 飞檐映竹 · 武陵风物雅集之地</p>
+            </div>
+
+            <!-- 收藏按钮 -->
+            <button id="fav-btn" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded border-2 border-cinnabar text-cinnabar hover:bg-cinnabar hover:text-paper transition text-xs sm:text-sm font-bold shadow-sm">
+              <svg id="fav-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span id="fav-text">收藏雅筑</span>
+            </button>
+          </div>
+
+          <!-- 评分 / 人均 / 营业时间 -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-3 border-y border-gold/40 bg-paperDark/35 px-3 rounded-sm">
+            <div class="flex items-center gap-1.5">
+              <span id="hero-score" class="text-2xl font-black text-cinnabar leading-none">4.9</span>
+              <div class="text-gold text-sm leading-none tracking-tighter">★★★★★</div>
+              <span class="text-xs text-inkMuted ml-1"><span id="hero-review-count">4</span> 条评鉴</span>
+            </div>
+            <div class="text-sm text-ink">
+              <span class="text-inkMuted">人均：</span>
+              <strong class="text-palace text-base">128 烟火钱</strong>
+            </div>
+            <div class="text-xs sm:text-sm text-ink">
+              <span class="text-inkMuted">营业时段：</span>
+              <span class="font-medium">辰时至亥时（07:30 - 22:30）</span>
+            </div>
+          </div>
+
+          <!-- 特色标签 -->
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 bg-cinnabar/10 text-palace border border-cinnabar/30 rounded-sm">临水雅座</span>
+            <span class="text-xs px-2.5 py-1 bg-cinnabar/10 text-palace border border-cinnabar/30 rounded-sm">竹林清韵</span>
+            <span class="text-xs px-2.5 py-1 bg-cinnabar/10 text-palace border border-cinnabar/30 rounded-sm">息壤温膳</span>
+            <span class="text-xs px-2.5 py-1 bg-cinnabar/10 text-palace border border-cinnabar/30 rounded-sm">丝竹佐宴</span>
+            <span class="text-xs px-2.5 py-1 bg-cinnabar/10 text-palace border border-cinnabar/30 rounded-sm">可预约包厢</span>
+          </div>
+
+          <!-- 协议地址与一键复制 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paperDark/50 border border-gold/50 rounded-sm px-3.5 py-2.5">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-ink">
+              <svg class="w-4 h-4 text-cinnabar shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <div>
+                <span class="text-inkMuted">协议地址：</span>
+                <span id="shop-address" class="font-medium">武陵城 · 缘缘水榭东廊第三重院（息壤引流渠北畔）</span>
+              </div>
+            </div>
+            <button id="copy-addr-btn" type="button"
+              class="shrink-0 self-end sm:self-auto px-3 py-1 text-xs font-bold rounded bg-palace text-goldLight border border-gold hover:bg-cinnabar transition">
+              复制地址
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 招牌佳肴（6道，内联国风 SVG 插画） -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-cinnabar/30 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="seal-solid text-xs px-2 py-0.5 font-bold">御膳</span>
+          <h3 class="text-xl sm:text-2xl font-black text-palace tracking-wider">招牌佳肴</h3>
+        </div>
+        <span class="text-xs text-inkMuted">点击任意菜品 · 展阅卷轴详情</span>
+      </div>
+
+      <div id="dish-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- 由 JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- 食客评鉴与留墨写评 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 左侧：星级分布统计 + 留墨写评表单 -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- 多维度星级分布 -->
+        <div class="huiwen-border bg-paper/95 rounded-sm p-4 sm:p-5 space-y-4">
+          <h3 class="text-lg font-black text-palace flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-cinnabar inline-block rounded-sm"></span>
+            综合评鉴统计
+          </h3>
+          <div class="flex items-center gap-4">
+            <div class="text-center shrink-0 pr-4 border-r border-gold/40">
+              <div id="stats-avg" class="text-4xl font-black text-cinnabar leading-none">4.9</div>
+              <div class="text-gold text-sm mt-1">★★★★★</div>
+              <div class="text-[11px] text-inkMuted mt-1">共 <span id="stats-total">4</span> 则</div>
+            </div>
+            <div id="rating-bars" class="flex-1 space-y-1.5 text-xs">
+              <!-- 由 JS 动态渲染星级条 -->
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-gold/30 text-center text-xs">
+            <div class="bg-paperDark/45 rounded py-1.5"><span class="text-inkMuted block">风味</span><strong class="text-palace">4.9</strong></div>
+            <div class="bg-paperDark/45 rounded py-1.5"><span class="text-inkMuted block">雅境</span><strong class="text-palace">5.0</strong></div>
+            <div class="bg-paperDark/45 rounded py-1.5"><span class="text-inkMuted block">侍应</span><strong class="text-palace">4.8</strong></div>
+          </div>
+        </div>
+
+        <!-- 留墨写评表单 -->
+        <div class="huiwen-border bg-paper/95 rounded-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-palace flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-cinnabar inline-block rounded-sm"></span>
+              留墨写评
+            </h3>
+            <span class="seal-badge text-[10px] px-1.5 py-0.5">落印呈评</span>
+          </div>
+
+          <form id="review-form" class="space-y-3.5 text-sm">
+            <div>
+              <label for="rev-author" class="block text-xs font-bold text-inkMuted mb-1">食客尊号</label>
+              <input id="rev-author" type="text" required placeholder="例如：清波渡茶客 / 天师桩行者"
+                class="w-full bg-paperDark/30 border border-gold/60 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnabar" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-inkMuted mb-1">星级评定</label>
+                <div id="star-picker" class="flex items-center gap-1 text-2xl cursor-pointer select-none">
+                  <span data-star="1" class="text-gold">★</span>
+                  <span data-star="2" class="text-gold">★</span>
+                  <span data-star="3" class="text-gold">★</span>
+                  <span data-star="4" class="text-gold">★</span>
+                  <span data-star="5" class="text-gold">★</span>
+                </div>
+              </div>
+              <div>
+                <label for="rev-cost" class="block text-xs font-bold text-inkMuted mb-1">人均耗费（烟火钱）</label>
+                <input id="rev-cost" type="number" min="10" max="9999" value="128" required
+                  class="w-full bg-paperDark/30 border border-gold/60 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnabar" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rev-tag" class="block text-xs font-bold text-inkMuted mb-1">评语印记</label>
+              <select id="rev-tag"
+                class="w-full bg-paperDark/30 border border-gold/60 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnabar">
+                <option value="必食招牌">必食招牌</option>
+                <option value="雅境绝佳">雅境绝佳</option>
+                <option value="烟火值当">烟火值当</option>
+                <option value="佐茶清赏">佐茶清赏</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="rev-content" class="block text-xs font-bold text-inkMuted mb-1">评鉴正文</label>
+              <textarea id="rev-content" rows="3" required placeholder="请书席间风味、水榭景致与侍应观感..."
+                class="w-full bg-paperDark/30 border border-gold/60 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnabar resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-2.5 rounded bg-cinnabar hover:bg-palace text-goldLight border-2 border-gold font-bold tracking-widest shadow-md transition">
+              落印呈评
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 右侧：筛选栏 + 评论列表 -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-cinnabar/30 pb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="seal-solid text-xs px-2 py-0.5 font-bold">食评</span>
+            <h3 class="text-xl sm:text-2xl font-black text-palace tracking-wider">八方食客评语</h3>
+          </div>
+          <!-- 标签筛选 -->
+          <div id="filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button data-filter="全部" class="filter-chip px-2.5 py-1 text-xs rounded-sm border border-cinnabar bg-cinnabar text-paper font-bold shrink-0">全部</button>
+            <button data-filter="必食招牌" class="filter-chip px-2.5 py-1 text-xs rounded-sm border border-gold/70 bg-paper text-ink hover:border-cinnabar shrink-0">必食招牌</button>
+            <button data-filter="雅境绝佳" class="filter-chip px-2.5 py-1 text-xs rounded-sm border border-gold/70 bg-paper text-ink hover:border-cinnabar shrink-0">雅境绝佳</button>
+            <button data-filter="烟火值当" class="filter-chip px-2.5 py-1 text-xs rounded-sm border border-gold/70 bg-paper text-ink hover:border-cinnabar shrink-0">烟火值当</button>
+            <button data-filter="佐茶清赏" class="filter-chip px-2.5 py-1 text-xs rounded-sm border border-gold/70 bg-paper text-ink hover:border-cinnabar shrink-0">佐茶清赏</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- 由 JS 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="pt-8 pb-6 text-center text-xs text-inkMuted border-t border-gold/40">
+      <p class="tracking-widest">《宏味指南》· 武陵地区风物食录 · 缘缘庄专属典藏页</p>
+      <p class="mt-1 opacity-80">所列价目均以武陵通行「烟火钱」计</p>
+    </footer>
+  </main>
+
+  <!-- 中式卷轴菜品详情弹窗 -->
+  <div id="dish-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/70 backdrop-blur-sm p-4">
+    <div class="animate-unfurl huiwen-border bg-paper max-w-md w-full rounded-sm overflow-hidden shadow-2xl">
+      <div class="huiwen-top-strip"></div>
+      <div id="modal-art" class="bg-palace p-4 flex items-center justify-center border-b-2 border-gold">
+        <!-- SVG 插画注入 -->
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h4 id="modal-title" class="text-xl font-black text-palace tracking-wider"></h4>
+            <p id="modal-subtitle" class="text-xs text-inkMuted mt-0.5"></p>
+          </div>
+          <span id="modal-price" class="seal-solid text-sm px-2.5 py-1 font-bold shrink-0"></span>
+        </div>
+        <p id="modal-desc" class="text-sm text-ink leading-relaxed border-y border-gold/40 py-3"></p>
+        <div class="flex items-center justify-between text-xs text-inkMuted">
+          <span>火候：<strong id="modal-method" class="text-palace"></strong></span>
+          <span>佐饮：<strong id="modal-pair" class="text-palace"></strong></span>
+        </div>
+        <button id="modal-close-btn" type="button"
+          class="w-full mt-2 py-2 rounded bg-cinnabar hover:bg-palace text-goldLight border border-gold font-bold tracking-widest transition">
+          合卷归案
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 极简国风朱砂印章迎宾浮层（仅在浏览器拦截自动播放时显示） -->
+  <div id="welcome-overlay" class="fixed inset-0 z-[60] hidden items-center justify-center bg-palace/60 backdrop-blur-sm p-4 transition-opacity duration-500">
+    <div class="animate-unfurl text-center space-y-5 bg-paper/95 huiwen-border px-8 py-9 rounded-sm max-w-xs w-full shadow-2xl">
+      <div class="text-xs tracking-[0.35em] text-cinnabar font-bold">武陵食录 · 缘缘庄</div>
+      <button id="enter-seal-btn" type="button"
+        class="mx-auto w-28 h-28 rounded-sm bg-cinnabar hover:bg-palace border-4 border-gold shadow-xl flex flex-col items-center justify-center text-goldLight transition transform hover:scale-105 active:scale-95">
+        <span class="text-2xl font-black tracking-widest leading-tight">展卷</span>
+        <span class="text-2xl font-black tracking-widest leading-tight">入庄</span>
+      </button>
+      <p class="text-xs text-inkMuted tracking-widest">点击开启音律 · 聆听山水清音</p>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮国风「音律控制胶囊」（不含任何 Web Audio 兜底） -->
+  <aside id="bgm-capsule"
+    class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 max-w-[calc(100vw-24px)] bg-palace/95 backdrop-blur-md text-paper border-2 border-gold rounded-full shadow-2xl px-3 py-2 flex items-center gap-2.5 sm:gap-3">
+    <!-- 旋转唱片与播放/暂停按钮 -->
+    <button id="bgm-toggle-btn" type="button" aria-label="播放或暂停背景音乐"
+      class="relative w-10 h-10 rounded-full bg-cinnabar border-2 border-gold flex items-center justify-center shrink-0 shadow-inner hover:brightness-110 transition">
+      <div id="bgm-disc" class="w-full h-full rounded-full flex items-center justify-center spinning spinning-paused"
+        style="background: radial-gradient(circle, #D4AF37 0%, #D4AF37 20%, #2C1615 22%, #2C1615 55%, #7A1C1C 57%, #2C1615 100%);">
+        <svg id="bgm-icon-play" class="w-4 h-4 text-goldLight ml-0.5 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="bgm-icon-pause" class="w-4 h-4 text-goldLight hidden drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        </svg>
+      </div>
+    </button>
+
+    <!-- 曲目名称、状态与进度条 -->
+    <div class="min-w-[140px] sm:min-w-[190px] flex-1">
+      <div class="flex items-center justify-between gap-2 text-[11px] leading-tight">
+        <span id="bgm-title" class="font-bold text-goldLight truncate">缘缘庄 · 山水烬尽&相见欢</span>
+        <span id="bgm-time" class="text-[10px] text-paper/80 tabular-nums shrink-0">00:00 / 00:00</span>
+      </div>
+      <!-- 错误提示（404时高亮显示） -->
+      <div id="bgm-error" class="hidden text-[10px] text-amber-300 font-bold mt-0.5 truncate">
+        未检测到 ./Remix.m4a
+      </div>
+      <!-- 进度条 -->
+      <input id="bgm-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度"
+        class="guofeng-slider w-full mt-1.5" />
+    </div>
+
+    <!-- 静音与音量控制 -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="bgm-mute-btn" type="button" aria-label="静音切换"
+        class="p-1 text-goldLight hover:text-gold transition">
+        <svg id="vol-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round"/>
+        </svg>
+        <svg id="vol-icon-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="音量调节"
+        class="guofeng-slider hidden sm:block w-14" />
+    </div>
+  </aside>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-300 bg-palace text-goldLight border border-gold px-4 py-2 rounded-sm shadow-xl text-xs sm:text-sm font-bold tracking-wider">
+    操作成功
+  </div>
+
+  <script>
+    (() => {
+      // ================== 1. 数据定义（纯武陵世界观 · 统一烟火钱） ==================
+      const REGION_DESCS = {
+        '武陵城 · 缘缘水榭': '临水而建 · 飞檐映竹 · 武陵风物雅集之地',
+        '武陵城 · 烟雨长街': '青石长廊 · 红灯映水 · 烟火市井最盛之坊',
+        '天师桩 · 听竹苑': '高台望远 · 松竹交翠 · 清茶雅叙隐逸之所',
+        '清波渡 · 舟行市': '碧波画舫 · 鲜鳞入馔 · 往来行旅必停之渡'
+      };
+
+      const DISHES = [
+        {
+          id: 1,
+          name: '翠竹清蒸武陵鲩',
+          subtitle: '清波渡现捕 · 竹筒锁鲜',
+          price: 88,
+          method: '文火竹蒸',
+          pair: '雨前云雾茶',
+          tag: '镇店首推',
+          desc: '取清波渡清晨活水鲩鱼，佐以嫩竹笋与姜丝，入老竹筒以息壤温汽蒸熟。揭盖竹香扑鼻，鱼肉细嫩如脂。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#5A1616"/>
+            <ellipse cx="120" cy="86" rx="88" ry="30" fill="#FBF7F0" stroke="#D4AF37" stroke-width="3"/>
+            <ellipse cx="120" cy="82" rx="68" ry="18" fill="#E8DCC4"/>
+            <path d="M68,82 Q120,52 172,82 Q120,104 68,82 Z" fill="#C9A86A" stroke="#7A1C1C" stroke-width="1.5"/>
+            <path d="M170,82 L192,68 L188,96 Z" fill="#B58E4C"/>
+            <circle cx="88" cy="78" r="2.5" fill="#2C1615"/>
+            <path d="M90,62 Q120,50 150,62" stroke="#5A8F58" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M100,40 Q105,28 98,18 M120,38 Q125,25 118,14 M140,42 Q145,30 138,20" stroke="#F3DF9B" stroke-width="2" opacity="0.55" fill="none" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 2,
+          name: '朱砂红釉东坡方',
+          subtitle: '慢火煨炖 · 入口即化',
+          price: 76,
+          method: '砂釜慢煨',
+          pair: '琥珀黄酒',
+          tag: '人气必点',
+          desc: '精选五花方肉，以赤曲、黄酒与秘制花雕慢火煨足四个时辰。色如朱砂赤玉，肥而不腻，酱香盈口。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#4A1212"/>
+            <ellipse cx="120" cy="92" rx="76" ry="24" fill="#2C1615" stroke="#D4AF37" stroke-width="2.5"/>
+            <rect x="78" y="48" width="84" height="44" rx="8" fill="#9E2A2B" stroke="#F3DF9B" stroke-width="1.5"/>
+            <rect x="78" y="64" width="84" height="10" fill="#E6B8A2" opacity="0.75"/>
+            <line x1="120" y1="48" x2="120" y2="92" stroke="#D4AF37" stroke-width="2"/>
+            <line x1="78" y1="70" x2="162" y2="70" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="102" cy="56" r="2" fill="#F3DF9B"/><circle cx="140" cy="56" r="2" fill="#F3DF9B"/>
+          </svg>`
+        },
+        {
+          id: 3,
+          name: '烟雨荷叶糯香鸡',
+          subtitle: '古法泥封 · 荷香四溢',
+          price: 92,
+          method: '青荷炭焙',
+          pair: '清波桂花酿',
+          tag: '宴席雅馔',
+          desc: '武陵走地嫩鸡填以腊味糯米与莲子，裹鲜荷叶入炭窖焙熟。敲开荷衣之际热气腾腾，清雅荷香久留齿颊。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#52201C"/>
+            <ellipse cx="120" cy="86" rx="84" ry="28" fill="#FBF7F0" stroke="#D4AF37" stroke-width="2.5"/>
+            <path d="M52,82 Q75,38 120,42 Q168,38 188,82 Q155,100 120,98 Q85,100 52,82 Z" fill="#4E6E4A" stroke="#2F472D" stroke-width="2"/>
+            <path d="M84,74 Q120,48 156,74 Q120,88 84,74 Z" fill="#C78A47" stroke="#7A1C1C" stroke-width="1.2"/>
+            <circle cx="108" cy="68" r="2.5" fill="#FBF7F0"/><circle cx="124" cy="64" r="2.5" fill="#FBF7F0"/><circle cx="136" cy="72" r="2.5" fill="#FBF7F0"/>
+          </svg>`
+        },
+        {
+          id: 4,
+          name: '金桂流心白玉糕',
+          subtitle: '晨摘丹桂 · 冰凉爽口',
+          price: 38,
+          method: '冰镇点心',
+          pair: '武陵白毫',
+          tag: '甜品一绝',
+          desc: '细腻米浆蒸制白玉方糕，夹心注入蜜渍金桂流浆。轻咬即化，清甜而不腻，最宜饭后佐茶清口。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#631C1C"/>
+            <ellipse cx="120" cy="96" rx="74" ry="20" fill="#FBF7F0" stroke="#D4AF37" stroke-width="2"/>
+            <rect x="68" y="60" width="44" height="32" rx="4" fill="#FBF7F0" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="128" y="60" width="44" height="32" rx="4" fill="#FBF7F0" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="98" y="42" width="44" height="32" rx="4" fill="#FFFDF8" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="114" cy="52" r="2.5" fill="#D4AF37"/><circle cx="126" cy="56" r="2" fill="#D4AF37"/><circle cx="88" cy="72" r="2" fill="#D4AF37"/>
+          </svg>`
+        },
+        {
+          id: 5,
+          name: '听竹松茸豆腐羹',
+          subtitle: '山野珍菌 · 玉盏温汤',
+          price: 54,
+          method: '文火慢熬',
+          pair: '素雅山泉',
+          tag: '清润养胃',
+          desc: '采天师桩后山鲜嫩松茸，配手磨细滑嫩豆腐与高汤文火细熬。汤色金亮，鲜醇清甜，如沐山间晨雾。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#4D1818"/>
+            <path d="M56,64 L184,64 Q178,108 120,112 Q62,108 56,64 Z" fill="#9E2A2B" stroke="#D4AF37" stroke-width="2.5"/>
+            <ellipse cx="120" cy="64" rx="64" ry="18" fill="#E8C77B" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="92" y="56" width="14" height="10" rx="2" fill="#FBF7F0"/>
+            <rect x="132" y="58" width="14" height="10" rx="2" fill="#FBF7F0"/>
+            <ellipse cx="118" cy="64" rx="10" ry="6" fill="#7A4F2B"/>
+          </svg>`
+        },
+        {
+          id: 6,
+          name: '山水相见桂花酿',
+          subtitle: '古法米酿 · 琥珀流光',
+          price: 46,
+          method: '陶坛陈酿',
+          pair: '缘缘全席',
+          tag: '佐宴佳酿',
+          desc: '缘缘庄自酿甜米露，封入金秋丹桂于朱砂陶坛中陈放三月。入口甘冽绵柔，花香与米香交织回甘。',
+          svg: `<svg viewBox="0 0 240 140" class="w-full h-36 rounded-sm" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="140" fill="#3E1212"/>
+            <rect x="96" y="28" width="48" height="22" rx="4" fill="#9E2A2B" stroke="#D4AF37" stroke-width="2"/>
+            <ellipse cx="120" cy="84" rx="44" ry="38" fill="#9E2A2B" stroke="#D4AF37" stroke-width="2.5"/>
+            <rect x="104" y="68" width="32" height="32" rx="2" fill="#FBF7F0" stroke="#D4AF37"/>
+            <text x="120" y="90" text-anchor="middle" fill="#7A1C1C" font-size="16" font-weight="bold">酿</text>
+            <circle cx="176" cy="100" r="12" fill="#F3DF9B" stroke="#D4AF37" stroke-width="2"/>
+          </svg>`
+        }
+      ];
+
+      let reviews = [
+        {
+          id: 101,
+          author: '天师桩行者',
+          stars: 5,
+          cost: 132,
+          tag: '必食招牌',
+          date: '霜降 · 戌时',
+          content: '夜幕初垂时登水榭，灯影映水如画。翠竹清蒸武陵鲩火候极妙，竹香沁入鱼肉，配一壶桂花酿，简直不负武陵此行！',
+          likes: 28,
+          liked: false
+        },
+        {
+          id: 102,
+          author: '清波渡茶客',
+          stars: 5,
+          cost: 118,
+          tag: '雅境绝佳',
+          date: '立冬 · 午时',
+          content: '最爱东廊靠竹林的雅座，丝竹声若有若无，红墙金棂拍照极出片。金桂流心白玉糕甜度克制，十分对胃口。',
+          likes: 19,
+          liked: false
+        },
+        {
+          id: 103,
+          author: '烟雨长街货郎',
+          stars: 4,
+          cost: 105,
+          tag: '烟火值当',
+          date: '小雪 · 酉时',
+          content: '原以为这般雅致的庄子要花不少烟火钱，没想到人均百余就能吃得极为舒坦，东坡方分量扎实，值得二刷。',
+          likes: 14,
+          liked: false
+        },
+        {
+          id: 104,
+          author: '折竹听风',
+          stars: 5,
+          cost: 156,
+          tag: '佐茶清赏',
+          date: '大雪 · 未时',
+          content: '松茸豆腐羹温润鲜美，荷叶糯香鸡揭开时满座皆香。侍应进退有礼，在武陵城中当属头筹。',
+          likes: 11,
+          liked: false
+        }
+      ];
+
+      let currentFilter = '全部';
+      let currentSearch = '';
+      let selectedStars = 5;
+      let isFav = false;
+
+      // ================== 2. DOM 引用 ==================
+      const dishGrid = document.getElementById('dish-grid');
+      const reviewList = document.getElementById('review-list');
+      const ratingBars = document.getElementById('rating-bars');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // ================== 3. 渲染菜品与卷轴弹窗 ==================
+      function renderDishes() {
+        const kw = currentSearch.trim().toLowerCase();
+        const filtered = DISHES.filter(d =>
+          !kw || d.name.toLowerCase().includes(kw) || d.subtitle.toLowerCase().includes(kw) || d.desc.toLowerCase().includes(kw)
+        );
+
+        if (!filtered.length) {
+          dishGrid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-inkMuted bg-paperDark/30 rounded-sm border border-gold/40">未寻得匹配「${currentSearch}」的佳肴</div>`;
+          return;
+        }
+
+        dishGrid.innerHTML = filtered.map(dish => `
+          <article data-dish-id="${dish.id}"
+            class="dish-card group cursor-pointer huiwen-border bg-paper/95 rounded-sm overflow-hidden transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative bg-palace p-2 border-b border-gold/60">
+              ${dish.svg}
+              <span class="seal-solid absolute top-3 left-3 text-[10px] px-1.5 py-0.5">${dish.tag}</span>
+            </div>
+            <div class="p-3.5 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-palace text-base group-hover:text-cinnabar transition">${dish.name}</h4>
+                <span class="text-sm font-black text-cinnabar shrink-0">${dish.price} <span class="text-[11px] font-normal">烟火钱</span></span>
+              </div>
+              <p class="text-xs text-inkMuted">${dish.subtitle}</p>
+            </div>
+          </article>
+        `).join('');
+
+        dishGrid.querySelectorAll('.dish-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const dish = DISHES.find(d => d.id === Number(card.dataset.dishId));
+            if (!dish) return;
+            document.getElementById('modal-art').innerHTML = dish.svg;
+            document.getElementById('modal-title').textContent = dish.name;
+            document.getElementById('modal-subtitle').textContent = dish.subtitle;
+            document.getElementById('modal-price').textContent = `${dish.price} 烟火钱`;
+            document.getElementById('modal-desc').textContent = dish.desc;
+            document.getElementById('modal-method').textContent = dish.method;
+            document.getElementById('modal-pair').textContent = dish.pair;
+            const modal = document.getElementById('dish-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+        });
+      }
+
+      const dishModal = document.getElementById('dish-modal');
+      document.getElementById('modal-close-btn').addEventListener('click', () => {
+        dishModal.classList.add('hidden');
+        dishModal.classList.remove('flex');
+      });
+      dishModal.addEventListener('click', (e) => {
+        if (e.target === dishModal) {
+          dishModal.classList.add('hidden');
+          dishModal.classList.remove('flex');
+        }
+      });
+
+      // ================== 4. 渲染统计与评论 ==================
+      function renderStatsAndReviews() {
+        const total = reviews.length;
+        const avg = total ? (reviews.reduce((sum, r) => sum + r.stars, 0) / total).toFixed(1) : '0.0';
+
+        document.getElementById('hero-score').textContent = avg;
+        document.getElementById('hero-review-count').textContent = total;
+        document.getElementById('stats-avg').textContent = avg;
+        document.getElementById('stats-total').textContent = total;
+
+        // 星级分布条
+        const counts = [5, 4, 3, 2, 1].map(star => ({
+          star,
+          count: reviews.filter(r => r.stars === star).length
+        }));
+        ratingBars.innerHTML = counts.map(({ star, count }) => {
+          const pct = total ? Math.round((count / total) * 100) : 0;
+          return `
+            <div class="flex items-center gap-2">
+              <span class="w-7 text-inkMuted shrink-0">${star}星</span>
+              <div class="flex-1 h-2 bg-paperDark rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-cinnabar to-gold rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <span class="w-6 text-right text-inkMuted tabular-nums shrink-0">${count}</span>
+            </div>
+          `;
+        }).join('');
+
+        // 评论过滤
+        const kw = currentSearch.trim().toLowerCase();
+        const filtered = reviews.filter(r => {
+          const matchTag = currentFilter === '全部' || r.tag === currentFilter;
+          const matchKw = !kw || r.content.toLowerCase().includes(kw) || r.author.toLowerCase().includes(kw) || r.tag.includes(kw);
+          return matchTag && matchKw;
+        });
+
+        if (!filtered.length) {
+          reviewList.innerHTML = `<div class="text-center py-10 text-sm text-inkMuted bg-paperDark/30 rounded-sm border border-gold/40">暂无符合条件的食客评语</div>`;
+          return;
+        }
+
+        reviewList.innerHTML = filtered.map(r => `
+          <article class="huiwen-border bg-paper/95 rounded-sm p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-sm bg-cinnabar text-goldLight border border-gold flex items-center justify-center font-bold text-sm shrink-0">
+                  ${r.author.slice(0, 1)}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-palace text-sm">${r.author}</span>
+                    <span class="seal-badge text-[10px] px-1.5 py-0">${r.tag}</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-inkMuted mt-0.5">
+                    <span class="text-gold tracking-tighter">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+                    <span>人均 ${r.cost} 烟火钱</span>
+                    <span>· ${r.date}</span>
+                  </div>
+                </div>
+              </div>
+              <button data-like-id="${r.id}" type="button"
+                class="like-btn flex items-center gap-1 px-2.5 py-1 rounded text-xs border transition ${r.liked ? 'bg-cinnabar text-goldLight border-gold' : 'bg-paperDark/40 text-inkMuted border-gold/50 hover:border-cinnabar'}">
+                <span>${r.liked ? '♥' : '♡'}</span>
+                <span>${r.likes}</span>
+              </button>
+            </div>
+            <p class="text-sm text-ink leading-relaxed">${r.content}</p>
+          </article>
+        `).join('');
+
+        reviewList.querySelectorAll('.like-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = reviews.find(r => r.id === Number(btn.dataset.likeId));
+            if (!target) return;
+            target.liked = !target.liked;
+            target.likes += target.liked ? 1 : -1;
+            renderStatsAndReviews();
+          });
+        });
+      }
+
+      // ================== 5. 交互事件绑定 ==================
+      document.getElementById('region-select').addEventListener('change', (e) => {
+        const val = e.target.value;
+        document.getElementById('current-region-desc').textContent = REGION_DESCS[val] || '';
+        document.getElementById('shop-address').textContent = `${val}东廊第三重院（息壤引流渠北畔）`;
+        showToast(`已切换至：${val}`);
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderDishes();
+        renderStatsAndReviews();
+      });
+
+      document.getElementById('copy-addr-btn').addEventListener('click', () => {
+        const text = document.getElementById('shop-address').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('协议地址已复制');
+        } catch {
+          showToast('复制失败，请手动复制');
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('fav-btn').addEventListener('click', () => {
+        isFav = !isFav;
+        const icon = document.getElementById('fav-icon');
+        const text = document.getElementById('fav-text');
+        const btn = document.getElementById('fav-btn');
+        if (isFav) {
+          icon.setAttribute('fill', 'currentColor');
+          text.textContent = '已藏雅筑';
+          btn.classList.add('bg-cinnabar', 'text-goldLight');
+          showToast('已将缘缘庄收入宏味雅藏');
+        } else {
+          icon.setAttribute('fill', 'none');
+          text.textContent = '收藏雅筑';
+          btn.classList.remove('bg-cinnabar', 'text-goldLight');
+          showToast('已取消收藏');
+        }
+      });
+
+      // 筛选标签
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentFilter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            c.classList.remove('bg-cinnabar', 'text-paper', 'border-cinnabar', 'font-bold');
+            c.classList.add('bg-paper', 'text-ink', 'border-gold/70');
+          });
+          chip.classList.remove('bg-paper', 'text-ink', 'border-gold/70');
+          chip.classList.add('bg-cinnabar', 'text-paper', 'border-cinnabar', 'font-bold');
+          renderStatsAndReviews();
+        });
+      });
+
+      // 写评星级选择
+      const starPicker = document.getElementById('star-picker');
+      function updateStarUI() {
+        starPicker.querySelectorAll('span').forEach(s => {
+          const val = Number(s.dataset.star);
+          s.classList.toggle('text-gold', val <= selectedStars);
+          s.classList.toggle('text-inkMuted/30', val > selectedStars);
+        });
+      }
+      starPicker.querySelectorAll('span').forEach(s => {
+        s.addEventListener('click', () => {
+          selectedStars = Number(s.dataset.star);
+          updateStarUI();
+        });
+      });
+
+      // 提交新评鉴
+      document.getElementById('review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('rev-author').value.trim();
+        const cost = Number(document.getElementById('rev-cost').value) || 128;
+        const tag = document.getElementById('rev-tag').value;
+        const content = document.getElementById('rev-content').value.trim();
+        if (!author || !content) return;
+
+        reviews.unshift({
+          id: Date.now(),
+          author,
+          stars: selectedStars,
+          cost,
+          tag,
+          date: '今日 · 新呈',
+          content,
+          likes: 0,
+          liked: false
+        });
+
+        e.target.reset();
+        document.getElementById('rev-cost').value = 128;
+        selectedStars = 5;
+        updateStarUI();
+        currentFilter = '全部';
+        renderStatsAndReviews();
+        showToast('评鉴已落印呈入食录');
+      });
+
+      // ================== 6. 原生音频系统（严格使用 ./Remix.m4a，无 Web Audio 兜底） ==================
+      const audio = document.getElementById('bgm-audio');
+      const toggleBtn = document.getElementById('bgm-toggle-btn');
+      const disc = document.getElementById('bgm-disc');
+      const iconPlay = document.getElementById('bgm-icon-play');
+      const iconPause = document.getElementById('bgm-icon-pause');
+      const timeEl = document.getElementById('bgm-time');
+      const progressEl = document.getElementById('bgm-progress');
+      const muteBtn = document.getElementById('bgm-mute-btn');
+      const volIconOn = document.getElementById('vol-icon-on');
+      const volIconOff = document.getElementById('vol-icon-off');
+      const volumeEl = document.getElementById('bgm-volume');
+      const errorEl = document.getElementById('bgm-error');
+      const welcomeOverlay = document.getElementById('welcome-overlay');
+      const enterSealBtn = document.getElementById('enter-seal-btn');
+
+      let targetVolume = Number(volumeEl.value) || 0.7;
+      let fadeTimer = null;
+      let unlockArmed = false;
+
+      audio.volume = targetVolume;
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function updatePlayUI(playing) {
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          disc.classList.remove('spinning-paused');
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          disc.classList.add('spinning-paused');
+        }
+      }
+
+      function updateMuteUI() {
+        const muted = audio.muted || audio.volume === 0;
+        volIconOn.classList.toggle('hidden', muted);
+        volIconOff.classList.toggle('hidden', !muted);
+      }
+
+      // 0.8 秒柔和淡入
+      function fadeInVolume(toVol = targetVolume, duration = 800) {
+        clearInterval(fadeTimer);
+        audio.muted = false;
+        audio.volume = 0;
+        updateMuteUI();
+        const steps = 20;
+        const stepTime = duration / steps;
+        const delta = toVol / steps;
+        let current = 0;
+        fadeTimer = setInterval(() => {
+          current += delta;
+          if (current >= toVol) {
+            audio.volume = toVol;
+            clearInterval(fadeTimer);
+          } else {
+            audio.volume = current;
+          }
+          updateMuteUI();
+        }, stepTime);
+      }
+
+      function hideWelcomeOverlay() {
+        welcomeOverlay.classList.add('opacity-0');
+        setTimeout(() => {
+          welcomeOverlay.classList.add('hidden');
+          welcomeOverlay.classList.remove('flex', 'opacity-0');
+        }, 400);
+      }
+
+      function showWelcomeOverlay() {
+        welcomeOverlay.classList.remove('hidden');
+        welcomeOverlay.classList.add('flex');
+      }
+
+      // 音频加载失败（如 404）
+      audio.addEventListener('error', () => {
+        errorEl.classList.remove('hidden');
+        updatePlayUI(false);
+        hideWelcomeOverlay();
+        showToast('未检测到 ./Remix.m4a，请确认文件已上传至同目录');
+      });
+
+      audio.addEventListener('canplay', () => {
+        errorEl.classList.add('hidden');
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        const cur = audio.currentTime || 0;
+        const dur = audio.duration || 0;
+        timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        if (dur > 0 && !progressEl._dragging) {
+          progressEl.value = (cur / dur) * 100;
+        }
+      });
+
+      audio.addEventListener('play', () => updatePlayUI(true));
+      audio.addEventListener('pause', () => updatePlayUI(false));
+
+      // 播放/暂停按钮
+      toggleBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => {
+            errorEl.classList.add('hidden');
+            updatePlayUI(true);
+            hideWelcomeOverlay();
+          }).catch(() => {
+            errorEl.classList.remove('hidden');
+          });
+        } else {
+          audio.pause();
+        }
+      });
+
+      // 进度条拖拽跳转
+      progressEl.addEventListener('input', () => {
+        progressEl._dragging = true;
+        const dur = audio.duration || 0;
+        if (dur > 0) {
+          timeEl.textContent = `${formatTime((progressEl.value / 100) * dur)} / ${formatTime(dur)}`;
+        }
+      });
+      progressEl.addEventListener('change', () => {
+        const dur = audio.duration || 0;
+        if (dur > 0) {
+          audio.currentTime = (progressEl.value / 100) * dur;
+        }
+        progressEl._dragging = false;
+      });
+
+      // 静音与音量控制
+      muteBtn.addEventListener('click', () => {
+        clearInterval(fadeTimer);
+        audio.muted = !audio.muted;
+        if (!audio.muted && audio.volume === 0) {
+          audio.volume = targetVolume || 0.7;
+          volumeEl.value = audio.volume;
+        }
+        updateMuteUI();
+      });
+
+      volumeEl.addEventListener('input', () => {
+        clearInterval(fadeTimer);
+        targetVolume = Number(volumeEl.value);
+        audio.volume = targetVolume;
+        audio.muted = targetVolume === 0;
+        updateMuteUI();
+      });
+
+      // 自动播放解锁机制
+      const unlockEvents = ['pointerdown', 'click', 'touchstart', 'keydown', 'scroll'];
+
+      function disarmUnlockListeners() {
+        unlockEvents.forEach(evt => window.removeEventListener(evt, handleFirstInteraction, true));
+        unlockArmed = false;
+      }
+
+      function handleFirstInteraction() {
+        if (!unlockArmed) return;
+        disarmUnlockListeners();
+        hideWelcomeOverlay();
+        audio.play().then(() => {
+          fadeInVolume(targetVolume, 800);
+        }).catch(() => {
+          // 若仍失败则等待用户手动点击胶囊
+        });
+      }
+
+      function armUnlockListeners() {
+        if (unlockArmed) return;
+        unlockArmed = true;
+        unlockEvents.forEach(evt => window.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true }));
+      }
+
+      enterSealBtn.addEventListener('click', () => {
+        disarmUnlockListeners();
+        hideWelcomeOverlay();
+        audio.play().then(() => {
+          fadeInVolume(targetVolume, 800);
+        }).catch(() => {
+          errorEl.classList.remove('hidden');
+        });
+      });
+
+      function attemptAutoplay() {
+        audio.muted = false;
+        audio.volume = targetVolume;
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            updatePlayUI(true);
+            hideWelcomeOverlay();
+          }).catch(() => {
+            // 浏览器拦截有声自动播放 -> 展示朱砂印章迎宾浮层并挂起首次交互解锁
+            showWelcomeOverlay();
+            armUnlockListeners();
+          });
+        }
+      }
+
+      // ================== 7. 初始化 ==================
+      renderDishes();
+      renderStatsAndReviews();
+      updateStarUI();
+      updateMuteUI();
+
+      window.addEventListener('load', () => {
+        attemptAutoplay();
+      });
+    })();
+  </script>
+</body>
+</html>
