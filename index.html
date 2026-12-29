@@ -375,6 +375,14 @@
   <!-- Toast 提示框 -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#3B261D]/95 text-[#FFF8E7] text-xs shadow-lg border border-[#D4AF37]/50"></div>
 
+  <!-- 可视化微调模式浮条（Shift + D 开启/关闭） -->
+  <div id="debug-panel" class="fixed bottom-5 left-5 z-50 hidden flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#2A1714]/95 text-[#FFF8E7] border border-[#D4AF37]/80 shadow-2xl text-xs">
+    <span class="font-bold text-[#F3E5AB]">微调模式</span>
+    <span id="debug-dish-info" class="text-[#E6DCD0]">点击任意菜品卡片选中</span>
+    <button id="debug-copy-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#A62C22] hover:bg-[#C73E31] text-white font-medium transition">复制坐标</button>
+    <button id="debug-close-btn" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#F3E5AB] transition">关闭 (Shift+D)</button>
+  </div>
+
   <script>
     // =========================================================================
     // 1. 自定义星级 SVG 渲染函数（圆角橘红方底 #FF5000 + 白色粗壮平头五瓣星 + 中心正五角星镂空）
@@ -592,7 +600,12 @@
       container.querySelectorAll('.dish-card').forEach(card => {
         card.addEventListener('click', () => {
           const dish = dishes.find(item => item.id === card.dataset.dishId);
-          if (dish) openDishModal(dish);
+          if (!dish) return;
+          if (debugMode) {
+            selectDishForDebug(dish, card);
+          } else {
+            openDishModal(dish);
+          }
         });
       });
 
@@ -836,6 +849,80 @@
     }
 
     // =========================================================================
+    // 7.5 单道菜品可视化微调模式（按 Shift + D 开启/关闭）
+    // =========================================================================
+    let debugMode = false;
+    let debugSelectedDish = null;
+    let debugSelectedCard = null;
+
+    function parsePos(posStr) {
+      const m = (posStr || '0% 0%').match(/([\d.-]+)%\s+([\d.-]+)%/);
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 0, y: 0 };
+    }
+
+    function updateDebugInfo() {
+      const infoEl = document.getElementById('debug-dish-info');
+      if (!infoEl) return;
+      if (!debugSelectedDish) {
+        infoEl.textContent = '点击任意菜品卡片选中，用方向键微调';
+      } else {
+        infoEl.textContent = `${debugSelectedDish.name} (${debugSelectedDish.id}): ${debugSelectedDish.pos}`;
+      }
+    }
+
+    function selectDishForDebug(dish, card) {
+      if (debugSelectedCard) {
+        debugSelectedCard.classList.remove('ring-2', 'ring-[#A62C22]');
+      }
+      debugSelectedDish = dish;
+      debugSelectedCard = card;
+      if (card) card.classList.add('ring-2', 'ring-[#A62C22]');
+      updateDebugInfo();
+    }
+
+    function toggleDebugMode() {
+      debugMode = !debugMode;
+      const panel = document.getElementById('debug-panel');
+      if (panel) {
+        panel.classList.toggle('hidden', !debugMode);
+        panel.classList.toggle('flex', debugMode);
+      }
+      if (!debugMode && debugSelectedCard) {
+        debugSelectedCard.classList.remove('ring-2', 'ring-[#A62C22]');
+        debugSelectedCard = null;
+        debugSelectedDish = null;
+      }
+      updateDebugInfo();
+      showToast(debugMode ? '已开启微调模式：点击菜品后用方向键调整' : '已关闭微调模式');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        e.preventDefault();
+        toggleDebugMode();
+        return;
+      }
+      if (!debugMode || !debugSelectedDish) return;
+      const step = e.shiftKey ? 0.5 : 0.05;
+      const pos = parsePos(debugSelectedDish.pos);
+      let changed = true;
+      if (e.key === 'ArrowLeft') pos.x -= step;
+      else if (e.key === 'ArrowRight') pos.x += step;
+      else if (e.key === 'ArrowUp') pos.y -= step;
+      else if (e.key === 'ArrowDown') pos.y += step;
+      else changed = false;
+
+      if (changed) {
+        e.preventDefault();
+        debugSelectedDish.pos = `${pos.x.toFixed(2)}% ${pos.y.toFixed(2)}%`;
+        const sprite = debugSelectedCard && debugSelectedCard.querySelector('.dish-sprite');
+        if (sprite) sprite.style.backgroundPosition = debugSelectedDish.pos;
+        updateDebugInfo();
+      }
+    });
+
+    // =========================================================================
     // 8. 启动初始化
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
@@ -846,11 +933,23 @@
       renderRatingPicker();
       initAudioSystem();
 
-      const toggleDishesBtn = document.getElementById('toggle-dishes-btn');
-      if (toggleDishesBtn) {
-        toggleDishesBtn.addEventListener('click', () => {
-          showAllDishes = !showAllDishes;
-          renderDishes();
+      const debugCloseBtn = document.getElementById('debug-close-btn');
+      if (debugCloseBtn) debugCloseBtn.addEventListener('click', toggleDebugMode);
+      const debugCopyBtn = document.getElementById('debug-copy-btn');
+      if (debugCopyBtn) {
+        debugCopyBtn.addEventListener('click', () => {
+          if (!debugSelectedDish) {
+            showToast('请先点击选中一道菜品');
+            return;
+          }
+          const text = `${debugSelectedDish.name}: '${debugSelectedDish.pos}'`;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`已复制：${text}`);
         });
       }
 
