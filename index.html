@@ -2,288 +2,427 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>宏味指南 - 武陵食录 · 缘缘庄</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏味指南 · 武陵食录 · 缘缘庄</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cinnabar: #C43A2E;
-      --palace-red: #8E1F1A;
-      --imperial-gold: #D4A853;
-      --xuan-paper: #F8F3E8;
+      --bg-paper: #F8F3E8;
       --ink-dark: #2B211B;
-      --ink-muted: #6E5C52;
+      --vermilion: #C43A2E;
+      --palace-red: #8E1F1A;
+      --gold: #D4A853;
     }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--xuan-paper);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #F3E5CE;
       color: var(--ink-dark);
       background-image:
-        radial-gradient(rgba(196, 58, 46, 0.04) 1px, transparent 0),
-        radial-gradient(rgba(212, 168, 83, 0.05) 1px, transparent 0);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-      overflow-x: hidden;
+        linear-gradient(180deg, rgba(142, 31, 26, 0.16) 0%, rgba(196, 58, 46, 0.05) 36%, rgba(212, 168, 83, 0.10) 100%),
+        radial-gradient(circle at 12% 8%, rgba(196, 58, 46, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(212, 168, 83, 0.24) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B8862D' stroke-opacity='0.24' stroke-width='1.1'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z'/%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32 Z'/%3E%3Cpath d='M32 20 L44 32 L32 44 L20 32 Z' stroke='%23C43A2E' stroke-opacity='0.20'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23C43A2E' fill-opacity='0.20' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, auto, 64px 64px;
     }
-    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
-
-    /* 朱砂印章迎宾浮层 */
-    @keyframes floatSeal {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1deg); }
+    .font-serif-sc {
+      font-family: "Noto Serif SC", serif;
     }
-    .seal-float { animation: floatSeal 3.2s ease-in-out infinite; }
 
-    /* 旋转音律光盘 */
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .music-spinning { animation: spinSlow 6s linear infinite; }
+    /* 国风红金回纹饰带 */
+    .guofeng-border-strip {
+      height: 6px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #6E1410 0px,
+          #6E1410 14px,
+          #E8C16D 14px,
+          #E8C16D 18px,
+          #C43A2E 18px,
+          #C43A2E 28px,
+          #E8C16D 28px,
+          #E8C16D 32px
+        );
+      box-shadow: 0 1px 4px rgba(110, 20, 16, 0.35);
+    }
 
-    /* 菜品真图雪碧图 - 图1/2/3 (3列x5行, 紧致放大只留本体) */
-    .dish-sprite-1, .dish-sprite-2, .dish-sprite-3 {
+    /* 古典金色角花卡片 */
+    .guofeng-card {
+      position: relative;
+      background: linear-gradient(135deg, #FFFBF2 0%, #F8EBD4 100%);
+      box-shadow: 0 10px 28px rgba(142, 31, 26, 0.14), inset 0 0 0 1px rgba(212, 168, 83, 0.45);
+    }
+    .font-serif-sc {
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 国风红金回纹饰带 */
+    .guofeng-border-strip {
+      height: 5px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #8E1F1A 0px,
+          #8E1F1A 16px,
+          #D4A853 16px,
+          #D4A853 20px,
+          #C43A2E 20px,
+          #C43A2E 28px,
+          #D4A853 28px,
+          #D4A853 32px
+        );
+      opacity: 0.9;
+    }
+
+    /* 古典金色角花卡片 */
+    .guofeng-card {
+      position: relative;
+      box-shadow: 0 6px 24px rgba(142, 31, 26, 0.06);
+    }
+    .guofeng-card::before,
+    .guofeng-card::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(212, 168, 83, 0.85);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .guofeng-card::before {
+      top: 8px;
+      left: 8px;
+      border-top: 2px solid #D4A853;
+      border-left: 2px solid #D4A853;
+      border-top-left-radius: 6px;
+    }
+    .guofeng-card::after {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 2px solid #D4A853;
+      border-right: 2px solid #D4A853;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* 朱砂方印 */
+    .guofeng-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #C43A2E;
+      color: #C43A2E;
+      background: rgba(196, 58, 46, 0.06);
+      font-family: "Noto Serif SC", serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    /* 标题赤金饰线 */
+    .guofeng-divider {
+      height: 2px;
+      background: linear-gradient(90deg, #8E1F1A 0%, #D4A853 45%, rgba(212, 168, 83, 0) 100%);
+    }
+    .font-serif-sc {
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 菜品雪碧图：前三张 3x5 网格（放大至 2400% 1250%） */
+    .dish-sprite {
       background-repeat: no-repeat;
       background-size: 2400% 1250%;
-      background-color: #EFE7D8;
+      background-color: #EFE8D8;
     }
-    .dish-sprite-1 { background-image: url('./QQ截图20261230010105.png'); }
-    .dish-sprite-2 { background-image: url('./QQ截图20261230013937.png'); }
-    .dish-sprite-3 { background-image: url('./QQ截图20261230013958.png'); }
+    .dish-sprite-1 {
+      background-image: url('./QQ截图20261230010105.png');
+    }
+    .dish-sprite-2 {
+      background-image: url('./QQ截图20261230013937.png');
+    }
+    .dish-sprite-3 {
+      background-image: url('./QQ截图20261230013958.png');
+    }
 
-    /* 饮品真图雪碧图 - 图4 (2列x4行) */
+    /* 饮品雪碧图：图 4 (2x4 网格) 与 图 5 (2x1 网格，进一步放大至 1650% 280%) */
     .dish-sprite-d1 {
       background-image: url('./QQ截图20261230020703.png');
       background-repeat: no-repeat;
       background-size: 1320% 760%;
-      background-color: #EFE7D8;
+      background-color: #EFE8D8;
     }
-    /* 饮品真图雪碧图 - 图5 (2列x1行, 进一步放大至 1650% 280%) */
     .dish-sprite-d2 {
       background-image: url('./QQ截图20261230020714.png');
       background-repeat: no-repeat;
       background-size: 1650% 280%;
-      background-color: #EFE7D8;
+      background-color: #EFE8D8;
     }
 
-    /* 单图菜品（「？？？」分类） */
+    /* 神秘菜品单图 */
     .dish-sprite-single {
-      background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      background-color: #EFE7D8;
+      background-repeat: no-repeat;
+      background-color: #EFE8D8;
     }
 
-    /* 微调模式选中高亮 */
-    .debug-active .dish-card { cursor: crosshair !important; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 8s linear infinite;
+    }
     .debug-selected {
-      outline: 3px solid #C43A2E !important;
+      outline: 2.5px solid #E85A2A;
       outline-offset: 2px;
-      box-shadow: 0 0 0 6px rgba(196, 58, 46, 0.2) !important;
     }
-
-    /* 隐藏滚动条但可滑动 */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-
-  <!-- 原生循环背景音频 -->
+<body class="min-h-screen pb-24 antialiased">
+  <!-- 背景音乐（纯净原生 audio 标签） -->
   <audio id="bgm-audio" src="./Remix.m4a" autoplay loop playsinline preload="auto"></audio>
 
-  <!-- 迎宾浮层（自动播放被拦截时显示，点击后无论音频成功与否立即关闭） -->
-  <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2B1612]/90 backdrop-blur-md px-6 text-center transition-opacity duration-500">
-    <div class="max-w-sm w-full bg-[#F8F3E8] border-2 border-[#D4A853] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#8E1F1A] via-[#D4A853] to-[#8E1F1A]"></div>
-      <div class="mx-auto w-20 h-20 rounded-2xl bg-[#C43A2E] text-[#F8F3E8] flex items-center justify-center border-2 border-[#D4A853]/70 shadow-lg mb-5 seal-float">
-        <span class="font-serif-sc text-2xl font-black tracking-widest leading-tight">缘缘<br>庄印</span>
+  <!-- 迎宾浮层 -->
+  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#2B1612]/90 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#F8F3E8] border-2 border-[#D4A853] p-8 text-center shadow-2xl">
+      <div class="mx-auto mb-4 w-16 h-16 rounded-2xl bg-[#8E1F1A] border border-[#D4A853] flex items-center justify-center shadow-lg">
+        <span class="font-serif-sc text-2xl font-bold text-[#F8F3E8] tracking-widest">缘</span>
       </div>
-      <h1 class="font-serif-sc text-2xl font-black text-[#8E1F1A] tracking-wider">宏味指南 · 武陵食录</h1>
-      <p class="text-xs text-[#6E5C52] mt-2 leading-relaxed">武陵城 · 神秘画卷<br>一纸烟火气，半盏画中仙</p>
-      <button id="enter-btn" class="mt-7 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#C43A2E] to-[#8E1F1A] text-[#F8F3E8] font-serif-sc font-bold tracking-widest shadow-lg border border-[#D4A853]/60 active:scale-95 transition">
+      <h1 class="font-serif-sc text-2xl font-bold text-[#2B211B] tracking-widest">宏味指南 · 武陵食录</h1>
+      <p class="mt-2 text-xs text-[#6E5C52] leading-relaxed">一卷烟火气，半盏武陵茶。<br/>展卷入庄，共品缘缘庄五十七味。</p>
+      <button id="enter-btn" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-[#8E1F1A] to-[#C43A2E] text-[#F8F3E8] font-serif-sc font-bold tracking-widest border border-[#D4A853]/80 shadow-lg active:scale-95 transition">
         展卷入庄 · 开启音律
       </button>
     </div>
   </div>
 
-  <!-- 顶部国风导航栏 -->
-  <header class="sticky top-0 z-30 bg-[#F8F3E8]/92 backdrop-blur-md border-b border-[#D4A853]/35 shadow-sm">
-    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-[#C43A2E] text-[#F8F3E8] flex items-center justify-center font-serif-sc font-bold text-sm border border-[#D4A853]">
-          宏
-        </div>
-        <div>
-          <div class="font-serif-sc font-black text-base text-[#8E1F1A] leading-none">宏味指南</div>
-          <div class="text-[10px] text-[#6E5C52] mt-0.5 tracking-wider">武陵食录 · 官方收录</div>
-        </div>
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-20 bg-gradient-to-r from-[#7A1713] via-[#9B231D] to-[#7A1713] text-[#FDF6E7] border-b-2 border-[#D4A853] shadow-lg">
+    <div class="guofeng-border-strip"></div>
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-[#FDF6E7] text-[#8E1F1A] font-serif-sc text-sm font-bold flex items-center justify-center border-2 border-[#D4A853] shadow-md">宏</span>
+        <span class="font-serif-sc font-bold text-base tracking-widest text-[#FFF8E7]">宏味指南</span>
+        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4A853]/25 text-[#FCE8B2] border border-[#D4A853]/60 font-medium">武陵城 · 缘缘庄</span>
       </div>
-      <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#8E1F1A]/10 text-[#8E1F1A] border border-[#8E1F1A]/20">
-        武陵城 · 神秘画卷
-      </span>
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] px-1.5 py-0.5 rounded-sm border border-[#F3D27A] text-[#F3D27A] bg-[#6E1410]/50 font-serif-sc font-bold tracking-widest">雅赏</span>
+        <span class="text-xs text-[#FCE8B2] font-medium">烟火钱计价</span>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
-
-    <!-- 门头主图卡片 -->
-    <section class="bg-white/90 rounded-3xl overflow-hidden border border-[#D4A853]/40 shadow-md">
-      <div class="relative w-full aspect-[16/9] bg-[#2B1612] overflow-hidden">
+  <!-- 主内容区 -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+    <!-- 门头主图卡片（手机上下堆叠 / 电脑左图右文） -->
+    <section class="guofeng-card rounded-3xl bg-white/90 border border-[#D4A853]/70 overflow-hidden md:grid md:grid-cols-12 md:items-center">
+      <div class="md:col-span-6 h-56 sm:h-64 md:h-full bg-[#EFE8D8] relative overflow-hidden">
         <img
           src="./ENDFIELD_SHARE_1797518471.png"
-          alt="缘缘庄"
+          alt="武陵城 · 缘缘庄"
           class="w-full h-full object-cover"
-          onerror="this.src='https://placehold.co/800x450/8E1F1A/F8F3E8?text=%E7%BC%98%E7%BC%98%E5%BA%84';"
+          onerror="this.src='https://placehold.co/800x500/8E1F1A/F8F3E8?text=%E7%BC%98%E7%BC%98%E5%BA%84'"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-        <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-[#F8F3E8]">
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded bg-[#C43A2E] text-[10px] font-bold tracking-wider mb-1 border border-[#D4A853]/60">
-              金牌必吃榜
-            </span>
-            <h2 class="font-serif-sc text-2xl font-black tracking-wide drop-shadow">缘缘庄</h2>
-          </div>
-          <div class="text-right">
-            <div class="text-[11px] text-[#F8F3E8]/85">均价参考</div>
-            <div class="font-bold text-sm text-[#F4D078]">62 烟火钱 / 人</div>
-          </div>
+        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#2B1612]/80 text-[#F8F3E8] text-[11px] backdrop-blur-sm border border-[#D4A853]/70">
+          单一门店 · 神秘画卷
         </div>
       </div>
+      <div class="md:col-span-6 p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-serif-sc text-2xl font-bold text-[#2B211B] tracking-widest">缘缘庄</h2>
+            <p class="text-xs text-[#6E5C52] mt-1">武陵城 · 神秘画卷（全城仅此一家）</p>
+          </div>
+          <span class="guofeng-seal text-[11px] px-2 py-1 rounded shrink-0">武陵<br/>老号</span>
+        </div>
+      </div>
+      <div class="md:col-span-6 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="font-serif-sc text-2xl font-bold text-[#2B211B] tracking-wide">缘缘庄</h2>
+          <p class="text-xs text-[#6E5C52] mt-1">武陵城 · 神秘画卷（全城仅此一家）</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="hero-star-row" class="flex items-center gap-1"></div>
+          <span id="hero-score" class="text-xl font-bold text-[#E85A2A]">4.9</span>
+          <span id="hero-review-count" class="text-xs text-[#6E5C52]">10 条食客评语</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[#4A3C34] leading-relaxed">
+          坊间秘传的武陵食肆，隐于画卷烟雨之间。自汤羹甜品至家常小炒、主食佳酿，更有传说中的神秘珍馐，皆以「烟火钱」明码标价。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#8E1F1A]/10 text-[#8E1F1A]">五十七道风味</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#D4A853]/20 text-[#6E5118]">烟火钱结算</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#2B211B]/5 text-[#4A3C34]">画卷秘境</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- 评分总览区 -->
-      <div class="p-4 flex items-center justify-between gap-4">
+    <!-- 佳肴菜单 -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
-            <span id="avg-score-num" class="text-3xl font-black text-[#C43A2E] leading-none">4.9</span>
-            <div id="header-stars" class="flex items-center gap-1"></div>
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#8E1F1A] to-[#D4A853]"></span>
+            <h3 class="font-serif-sc text-xl font-bold text-[#2B211B] tracking-widest">庄内食单</h3>
+            <span class="guofeng-seal text-[10px] px-1.5 py-0.5 rounded-sm">五十七味</span>
           </div>
-          <p class="text-xs text-[#6E5C52] mt-1.5">武陵食客严选 · 口味 4.9 · 环境 5.0 · 烟火气 4.9</p>
+          <div class="guofeng-divider w-36 mt-1.5"></div>
+          <p class="text-xs text-[#6E5C52] mt-1.5">点击任意佳肴展开卷轴详情，细品武陵烟火滋味</p>
         </div>
-        <div class="shrink-0 text-center px-3 py-2 rounded-2xl bg-[#F8F3E8] border border-[#D4A853]/40">
-          <div class="text-[10px] text-[#6E5C52]">收录佳肴</div>
-          <div id="total-dish-count" class="font-serif-sc font-black text-lg text-[#8E1F1A]">53</div>
-        </div>
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- 菜品网格（手机 1 列 / 平板 2 列 / 电脑 3 列） -->
+      <div id="dishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <div class="text-center pt-1">
+        <button id="toggle-dishes-btn" class="px-6 py-2.5 rounded-full bg-white border border-[#D4A853]/70 text-[#8E1F1A] text-xs font-medium shadow-sm hover:bg-[#8E1F1A]/5 active:scale-95 transition">
+          展开全部佳肴
+        </button>
       </div>
     </section>
 
-    <!-- 佳肴菜单区 -->
-    <section class="bg-white/90 rounded-3xl p-4 border border-[#D4A853]/40 shadow-md">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 class="font-serif-sc text-lg font-black text-[#8E1F1A] flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-[#C43A2E] inline-block"></span>
-            庄内名馔 · 饮品
-          </h3>
-          <p class="text-xs text-[#6E5C52] mt-1">点击任意佳肴展开卷轴详情，细品武陵烟火滋味</p>
+    <!-- 食客留墨评述（电脑端左写评 + 右双列评语） -->
+    <section class="space-y-4 pt-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#8E1F1A] to-[#D4A853]"></span>
+          <h3 class="font-serif-sc text-xl font-bold text-[#2B211B] tracking-widest">食客留墨</h3>
+          <span class="guofeng-seal text-[10px] px-1.5 py-0.5 rounded-sm">题评</span>
         </div>
+        <div class="guofeng-divider w-36 mt-1.5"></div>
+        <p class="text-xs text-[#6E5C52] mt-1.5">来自五湖四海的食客真实留评</p>
       </div>
 
-      <!-- 分类筛选栏 -->
-      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
-        <button data-cat="全部" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#C43A2E] text-white border border-[#C43A2E] transition">全部</button>
-        <button data-cat="汤羹" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">汤羹</button>
-        <button data-cat="甜品" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">甜品</button>
-        <button data-cat="菜肴" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">菜肴</button>
-        <button data-cat="主食" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">主食</button>
-        <button data-cat="饮品" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">饮品</button>
-        <button data-cat="？？？" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition">？？？</button>
-      </div>
-
-      <!-- 菜品网格列表 -->
-      <div id="dishes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-      <!-- 展开/收起菜品按钮 -->
-      <button id="toggle-dishes-btn" class="mt-4 w-full py-2.5 rounded-2xl bg-[#F8F3E8] hover:bg-[#EFE5D1] text-[#8E1F1A] text-xs font-bold border border-[#D4A853]/50 transition">
-        展开全部佳肴
-      </button>
-    </section>
-
-    <!-- 食客留墨评述区 -->
-    <section class="bg-white/90 rounded-3xl p-4 border border-[#D4A853]/40 shadow-md">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-serif-sc text-lg font-black text-[#8E1F1A] flex items-center gap-2">
-          <span class="w-1.5 h-5 rounded-full bg-[#C43A2E] inline-block"></span>
-          食客留墨
-        </h3>
-        <span id="review-count-badge" class="text-[11px] text-[#6E5C52]">共 10 条评语</span>
-      </div>
-
-      <!-- 发布新评表单 -->
-      <div class="bg-[#F8F3E8] rounded-2xl p-3.5 border border-[#D4A853]/35 mb-4">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-[#8E1F1A]">写下你的武陵食评</span>
-          <div id="rate-picker" class="flex items-center gap-1 cursor-pointer"></div>
-        </div>
-        <textarea id="review-input" rows="2" placeholder="哪一道佳肴最合你心意？" class="w-full rounded-xl bg-white border border-[#D4A853]/40 p-2.5 text-xs focus:outline-none focus:border-[#C43A2E] resize-none"></textarea>
-        <div class="flex justify-end mt-2">
-          <button id="submit-review-btn" class="px-4 py-1.5 rounded-xl bg-[#C43A2E] text-white text-xs font-bold shadow active:scale-95 transition">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 写评卡片 -->
+        <div class="guofeng-card lg:col-span-4 rounded-3xl bg-white/92 border border-[#D4A853]/65 p-5 space-y-3 h-fit">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#4A3C34]">点星评分</span>
+            <div id="rate-picker" class="flex items-center gap-1 cursor-pointer"></div>
+          </div>
+          <textarea
+            id="review-input"
+            rows="3"
+            placeholder="写下你在缘缘庄的用餐体验……"
+            class="w-full rounded-2xl border border-[#D4A853]/50 bg-[#F8F3E8]/60 p-3 text-xs focus:outline-none focus:border-[#8E1F1A] resize-none"
+          ></textarea>
+          <button id="submit-review-btn" class="w-full py-2.5 rounded-2xl bg-[#8E1F1A] text-[#F8F3E8] text-xs font-medium shadow active:scale-95 transition">
             落笔发布
           </button>
         </div>
+
+        <!-- 评语列表 -->
+        <div class="lg:col-span-8 space-y-3">
+          <div id="reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div class="text-center pt-1">
+            <button id="toggle-reviews-btn" class="px-6 py-2 rounded-full bg-white border border-[#D4A853]/70 text-[#8E1F1A] text-xs font-medium shadow-sm hover:bg-[#8E1F1A]/5 active:scale-95 transition">
+              展开全部评语
+            </button>
+          </div>
+        </div>
       </div>
-
-      <!-- 评论列表 -->
-      <div id="reviews-list" class="space-y-3"></div>
-
-      <button id="toggle-reviews-btn" class="mt-4 w-full py-2.5 rounded-2xl bg-[#F8F3E8] hover:bg-[#EFE5D1] text-[#8E1F1A] text-xs font-bold border border-[#D4A853]/50 transition">
-        展开全部评语
-      </button>
     </section>
-
   </main>
 
   <!-- 菜品详情弹窗 -->
-  <div id="dish-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-[#F8F3E8] border-2 border-[#D4A853] rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl">
-      <div class="p-4 flex items-center justify-between border-b border-[#D4A853]/30">
-        <span id="modal-cat" class="px-2.5 py-0.5 rounded-full bg-[#C43A2E]/10 text-[#C43A2E] text-[11px] font-bold"></span>
-        <button id="close-modal-btn" class="w-8 h-8 rounded-full bg-white text-[#6E5C52] font-bold border border-[#D4A853]/40 flex items-center justify-center">×</button>
+  <div id="dish-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#F8F3E8] border-2 border-[#D4A853] overflow-hidden shadow-2xl">
+      <div id="modal-sprite-wrap" class="w-full h-52 bg-[#EFE8D8] flex items-center justify-center relative">
+        <div id="modal-sprite" class="w-40 h-40 rounded-2xl shadow-md"></div>
+        <button id="close-modal-btn" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 text-white text-sm flex items-center justify-center hover:bg-black/60 transition">✕</button>
       </div>
-      <div class="p-5 flex flex-col items-center text-center">
-        <div id="modal-sprite" class="w-32 h-32 rounded-2xl border-2 border-[#D4A853]/60 shadow-inner mb-4"></div>
-        <h4 id="modal-name" class="font-serif-sc text-2xl font-black text-[#8E1F1A]"></h4>
-        <div id="modal-price" class="mt-1 text-base font-bold text-[#C43A2E]"></div>
-        <div id="modal-tags" class="flex flex-wrap justify-center gap-1.5 mt-3"></div>
-        <p id="modal-desc" class="text-xs text-[#6E5C52] leading-relaxed mt-3"></p>
+      <div class="p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h4 id="modal-name" class="font-serif-sc text-xl font-bold text-[#2B211B]"></h4>
+            <div id="modal-tags" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="modal-price" class="text-lg font-bold text-[#C43A2E]"></div>
+            <div class="text-[10px] text-[#6E5C52]">烟火钱</div>
+          </div>
+        </div>
+        <p id="modal-desc" class="text-xs text-[#4A3C34] leading-relaxed"></p>
       </div>
     </div>
   </div>
 
+  <!-- 轻量 Toast 提示 -->
+  <div id="toast" class="fixed top-18 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#2B1612]/90 text-[#F8F3E8] text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
   <!-- 右下角音律控制胶囊 -->
-  <button id="music-toggle-btn" class="fixed bottom-5 right-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#8E1F1A]/95 text-[#F8F3E8] border border-[#D4A853]/70 shadow-xl backdrop-blur-sm active:scale-95 transition">
+  <button id="music-toggle-btn" class="fixed bottom-20 right-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#8E1F1A]/95 text-[#F8F3E8] border border-[#D4A853]/70 shadow-xl backdrop-blur-sm active:scale-95 transition">
     <span id="music-disc" class="w-5 h-5 rounded-full border border-[#D4A853] flex items-center justify-center text-[10px]">♪</span>
     <span id="music-status-text" class="text-[11px] font-medium tracking-wider">音律已启</span>
   </button>
 
-  <!-- Shift + D 单道菜品可视化微调浮条 -->
-  <div id="debug-bar" class="fixed bottom-4 left-4 z-50 hidden items-center gap-3 bg-[#2B1612]/95 text-[#F8F3E8] border border-[#D4A853] rounded-2xl px-4 py-2.5 shadow-2xl text-xs">
-    <div>
-      <div class="font-bold text-[#F4D078]">微调模式 (Shift+D 退出)</div>
-      <div id="debug-info" class="text-[11px] text-[#F8F3E8]/85 mt-0.5">请点击任意菜品卡片</div>
+  <!-- 仿 APP 底部固定悬浮操作栏（收藏 / 打卡 / 分享 / 回顶） -->
+  <nav id="app-bottom-bar" class="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-r from-[#7A1713] via-[#8E1F1A] to-[#7A1713] border-t-2 border-[#D4A853] shadow-[0_-6px_24px_rgba(74,16,13,0.35)]">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-around gap-2">
+      <button id="btn-fav" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-2xl text-[#F5E1B5] hover:bg-white/10 active:scale-95 transition">
+        <svg id="fav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="fav-text" class="text-[10px] font-medium">收藏</span>
+      </button>
+
+      <button id="btn-checkin" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-2xl text-[#F5E1B5] hover:bg-white/10 active:scale-95 transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span id="checkin-text" class="text-[10px] font-medium">打卡</span>
+      </button>
+
+      <button id="btn-share" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-2xl text-[#F5E1B5] hover:bg-white/10 active:scale-95 transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span class="text-[10px] font-medium">分享</span>
+      </button>
+
+      <button id="btn-top" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-2xl text-[#F5E1B5] hover:bg-white/10 active:scale-95 transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        <span class="text-[10px] font-medium">回顶</span>
+      </button>
     </div>
-    <button id="debug-copy-btn" class="px-3 py-1.5 rounded-xl bg-[#C43A2E] text-white font-bold active:scale-95 transition">
-      复制坐标
-    </button>
+  </nav>
+
+  <!-- Shift + D 单道菜品可视化微调浮条 -->
+  <div id="debug-bar" class="fixed bottom-20 left-4 z-50 hidden items-center gap-3 bg-[#2B1612]/95 text-[#F8F3E8] border border-[#D4A853] rounded-2xl px-4 py-2.5 shadow-2xl text-xs">
+    <span class="text-[#D4A853] font-bold">微调模式</span>
+    <span id="debug-info">点击任意菜品并使用方向键微调</span>
+    <button id="debug-copy-btn" class="px-2.5 py-1 rounded-lg bg-[#C43A2E] text-white hover:bg-[#8E1F1A] transition">复制坐标</button>
   </div>
 
-  <!-- 轻提示 Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#2B1612]/90 text-[#F8F3E8] text-xs font-medium shadow-lg border border-[#D4A853]/50"></div>
-
   <script>
-    // ===== 1. 自定义橘红圆角方底 + 白色粗壮平头五瓣星 + 中心正五角星镂空 SVG =====
+    // ===== 1. 自定义橘红圆角方底 + 白色平头五瓣星 + 中心锐利正五角星镂空 SVG =====
     function createCustomStarSVG(size = 18, active = true) {
-      const bg = active ? '#E85A2A' : '#DDD5C7';
+      const bg = active ? '#FF4D00' : '#DDD5C7';
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="24" height="24" rx="5.5" fill="${bg}"/>
-          <path d="M12 3.4L14.65 8.75L20.55 9.6L16.28 13.76L17.28 19.63L12 16.86L6.72 19.63L7.72 13.76L3.45 9.6L9.35 8.75L12 3.4Z"
-                fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M12 8.4L13.18 10.78L15.8 11.16L13.9 13.01L14.35 15.62L12 14.39L9.65 15.62L10.1 13.01L8.2 11.16L10.82 10.78L12 8.4Z"
-                fill="${bg}"/>
+          <rect width="24" height="24" rx="5" fill="${bg}"/>
+          <g fill="#FFFFFF" transform="translate(12, 12.6)">
+            <rect x="-2.4" y="-9.2" width="4.8" height="9.4"/>
+            <rect x="-2.4" y="-9.2" width="4.8" height="9.4" transform="rotate(72)"/>
+            <rect x="-2.4" y="-9.2" width="4.8" height="9.4" transform="rotate(144)"/>
+            <rect x="-2.4" y="-9.2" width="4.8" height="9.4" transform="rotate(216)"/>
+            <rect x="-2.4" y="-9.2" width="4.8" height="9.4" transform="rotate(288)"/>
+          </g>
+          <polygon points="12,8.4 13.06,11.14 15.99,11.3 13.71,13.16 14.47,16.0 12,14.4 9.53,16.0 10.29,13.16 8.01,11.3 10.94,11.14" fill="${bg}"/>
         </svg>`;
     }
 
     function renderStarRow(container, score, size = 18) {
-      if (!container) return;
       const full = Math.round(score);
       let html = '';
       for (let i = 1; i <= 5; i++) {
@@ -292,204 +431,214 @@
       container.innerHTML = html;
     }
 
-    // ===== 2. 全部 53 道菜品与饮品数据（已写入用户通过 Shift+D 标定的 25 条精准坐标） =====
+    // ===== 2. 全部 57 道菜品与饮品数据 =====
     const DISHES = [
-      // 图1：汤羹 8 道 (QQ截图20261230010105.png)
-      { id: 'cjdfg', name: '簇锦豆腐羹', cat: '汤羹', price: 85, tags: ['雅致', '素食'], sprite: 'dish-sprite-1', pos: '4.79% 5.70%', desc: '嫩豆腐切丝如簇锦，汤清味鲜，入口即化。' },
-      { id: 'yelzg', name: '“银耳莲子”羹', cat: '汤羹', price: 80, tags: ['甜', '滋补'], sprite: 'dish-sprite-1', pos: '39.72% 5.70%', desc: '慢火炖出胶质，莲子粉糯，清甜润心。' },
-      { id: 'blgt', name: '白鳞高汤', cat: '汤羹', price: 65, tags: ['鲜', '水产'], sprite: 'dish-sprite-1', pos: '74.66% 5.70%', desc: '武陵鲜鱼文火熬制数时辰，汤色乳白如玉。' },
-      { id: 'nymgt', name: '奶油蘑菇汤', cat: '汤羹', price: 55, tags: ['香浓'], sprite: 'dish-sprite-1', pos: '4.79% 27.72%', desc: '山野鲜菌与醇厚奶香交织，暖胃舒心。' },
-      { id: 'qglrt', name: '茄果鳞肉汤', cat: '汤羹', price: 45, tags: ['酸', '鲜'], sprite: 'dish-sprite-1', pos: '39.72% 27.72%', desc: '茄果微酸开胃，鳞肉滑嫩爽口。' },
-      { id: 'bgrwt', name: '白瓜肉丸汤', cat: '汤羹', price: 36, tags: ['清淡'], sprite: 'dish-sprite-1', pos: '74.66% 27.72%', desc: '白瓜清甜解腻，手工肉丸Q弹鲜香。' },
-      { id: 'mgtt', name: '莓果甜汤', cat: '汤羹', price: 30, tags: ['甜', '果香'], sprite: 'dish-sprite-1', pos: '4.79% 49.75%', desc: '当季山野莓果冰镇熬煮，酸甜可口。' },
-      { id: 'slt', name: '酸辣汤', cat: '汤羹', price: 24, tags: ['酸', '辣'], sprite: 'dish-sprite-1', pos: '39.72% 49.75%', desc: '酸爽扑鼻，微辣提神，武陵家常必点。' },
+      // 图 1：汤羹 8 道 + 甜品 7 道
+      { id: 'cjdfg', name: '簇锦豆腐羹', category: '汤羹', price: 120, tags: ['鲜', '滋补'], sprite: 'dish-sprite dish-sprite-1', pos: '4.79% 5.70%', desc: '嫩滑豆腐配以时令锦蔬慢火细熬，汤清味鲜，入口即化。' },
+      { id: 'yelzg', name: '“银耳莲子”羹', category: '汤羹', price: 90, tags: ['甜', '素食'], sprite: 'dish-sprite dish-sprite-1', pos: '39.72% 5.70%', desc: '胶质丰盈的银耳与清心莲子相融，温润清甜，回味悠长。' },
+      { id: 'blgt', name: '白鳞高汤', category: '汤羹', price: 75, tags: ['鲜', '滋补'], sprite: 'dish-sprite dish-sprite-1', pos: '74.66% 5.70%', desc: '精选白鳞慢炖数时辰，汤色奶白醇厚，鲜气扑鼻。' },
+      { id: 'nymgt', name: '奶油蘑菇汤', category: '汤羹', price: 65, tags: ['奶香', '素食'], sprite: 'dish-sprite dish-sprite-1', pos: '4.79% 27.72%', desc: '菌菇清香与醇滑奶油交织，暖胃又满足。' },
+      { id: 'qglrt', name: '茄果鳞肉汤', category: '汤羹', price: 50, tags: ['酸', '鲜'], sprite: 'dish-sprite dish-sprite-1', pos: '39.72% 27.72%', desc: '番茄酸甜开胃，鳞肉细嫩爽口，汤汁浓郁下饭。' },
+      { id: 'bgrwt', name: '白瓜肉丸汤', category: '汤羹', price: 42, tags: ['清淡', '肉食'], sprite: 'dish-sprite dish-sprite-1', pos: '74.66% 27.72%', desc: '清甜白瓜搭配手打肉丸，汤底清爽不腻。' },
+      { id: 'mgtt', name: '莓果甜汤', category: '汤羹', price: 32, tags: ['甜', '果香'], sprite: 'dish-sprite dish-sprite-1', pos: '4.79% 49.75%', desc: '山野鲜莓熬煮成的酸甜汤饮，色泽诱人。' },
+      { id: 'slt', name: '酸辣汤', category: '汤羹', price: 20, tags: ['酸', '辣'], sprite: 'dish-sprite dish-sprite-1', pos: '39.72% 49.75%', desc: '酸爽开胃、微辣暖身，一碗下肚舒畅通透。' },
+      { id: 'hrnldg', name: '红蕊奶酪蛋糕', category: '甜品', price: 110, tags: ['甜', '美观'], sprite: 'dish-sprite dish-sprite-1', pos: '74.66% 49.75%', desc: '丝滑奶酪点缀红蕊果酱，入口绵密，颜值与风味并存。' },
+      { id: 'qgzz', name: '千果珍珠圆', category: '甜品', price: 85, tags: ['甜', '雅致'], sprite: 'dish-sprite dish-sprite-1', pos: '4.79% 71.78%', desc: '晶莹圆子裹满果碎，软糯弹牙，清甜不腻。' },
+      { id: 'xsdhyp', name: '雪纱蛋黄月饼', category: '甜品', price: 78, tags: ['甜', '咸'], sprite: 'dish-sprite dish-sprite-1', pos: '39.72% 71.78%', desc: '层层酥皮包裹流心咸蛋黄，咸甜平衡，余香满口。' },
+      { id: 'jsxb', name: '金丝小贝', category: '甜品', price: 58, tags: ['咸', '松软'], sprite: 'dish-sprite dish-sprite-1', pos: '74.66% 71.78%', desc: '松软戚风裹满酥脆肉松与沙拉酱，口感层次丰富。' },
+      { id: 'xmds', name: '雪绵豆沙', category: '甜品', price: 46, tags: ['甜', '素食'], sprite: 'dish-sprite dish-sprite-1', pos: '4.79% 93.80%', desc: '蛋白打发如云朵般轻盈，内藏绵密豆沙，入口即化。' },
+      { id: 'smbd', name: '酸莓布丁', category: '甜品', price: 36, tags: ['酸', '甜'], sprite: 'dish-sprite dish-sprite-1', pos: '39.72% 93.80%', desc: '冰凉爽滑的布丁搭配酸甜莓果酱，解腻佳品。' },
+      { id: 'dsty', name: '豆沙汤圆', category: '甜品', price: 24, tags: ['甜', '软糯'], sprite: 'dish-sprite dish-sprite-1', pos: '74.66% 93.80%', desc: '软糯糯米外皮包裹细腻红豆沙，暖心又甜蜜。' },
 
-      // 图1：甜品 7 道
-      { id: 'hrnldg', name: '红蕊奶酪蛋糕', cat: '甜品', price: 90, tags: ['甜', '美观'], sprite: 'dish-sprite-1', pos: '74.66% 49.75%', desc: '花蕊点缀，绵密奶酪在舌尖缓缓化开。' },
-      { id: 'qgzzy', name: '千果珍珠圆', cat: '甜品', price: 75, tags: ['甜', '雅致'], sprite: 'dish-sprite-1', pos: '4.79% 71.78%', desc: '颗颗晶莹如珍珠，果香清幽。' },
-      { id: 'xsdyyb', name: '雪纱蛋黄月饼', cat: '甜品', price: 68, tags: ['咸', '甜'], sprite: 'dish-sprite-1', pos: '39.72% 71.78%', desc: '酥皮如雪纱般轻盈，咸蛋黄沙润流油。' },
-      { id: 'jsxb', name: '金丝小贝', cat: '甜品', price: 50, tags: ['咸', '甜'], sprite: 'dish-sprite-1', pos: '74.66% 71.78%', desc: '金黄肉松包裹松软蛋糕，层次丰富。' },
-      { id: 'xmds', name: '雪绵豆沙', cat: '甜品', price: 45, tags: ['甜'], sprite: 'dish-sprite-1', pos: '4.79% 93.80%', desc: '如云朵般蓬松软糯，内馅豆沙细腻香甜。' },
-      { id: 'smbd', name: '酸莓布丁', cat: '甜品', price: 38, tags: ['酸', '甜'], sprite: 'dish-sprite-1', pos: '39.72% 93.80%', desc: '滑嫩布丁浇上酸莓果酱，清新解腻。' },
-      { id: 'dsty', name: '豆沙汤圆', cat: '甜品', price: 28, tags: ['甜'], sprite: 'dish-sprite-1', pos: '74.66% 93.80%', desc: '糯米皮软韧不粘牙，一口爆出温暖豆沙。' },
+      // 图 2：甜品 3 道 + 菜肴 12 道（已锁定精准坐标）
+      { id: 'xlcb', name: '咸酪脆饼', category: '甜品', price: 36, tags: ['咸'], sprite: 'dish-sprite dish-sprite-2', pos: '6.69% 6.40%', desc: '外酥里嫩的咸香奶酪脆饼，茶点绝配。' },
+      { id: 'xndd', name: '鲜奶炖蛋', category: '甜品', price: 32, tags: ['甜', '奶香'], sprite: 'dish-sprite dish-sprite-2', pos: '40.17% 6.05%', desc: '鲜奶与蛋液蒸制出布丁般嫩滑口感，奶香浓郁。' },
+      { id: 'nmlg', name: '糯米凉糕', category: '甜品', price: 30, tags: ['甜', '软糯'], sprite: 'dish-sprite dish-sprite-2', pos: '74.26% 6.60%', desc: '清凉软糯的糯米小方糕，淡雅清甜。' },
+      { id: 'tcbl', name: '糖醋宝鳞', category: '菜肴', price: 115, tags: ['雅致', '水产'], sprite: 'dish-sprite dish-sprite-2', pos: '6.79% 27.72%', desc: '外焦里嫩的宝鳞浇上秘制糖醋汁，酸甜适口。' },
+      { id: 'fsq', name: '福寿全', category: '菜肴', price: 110, tags: ['鲜', '滋补'], sprite: 'dish-sprite dish-sprite-2', pos: '40.12% 27.72%', desc: '山珍海味汇于一坛，慢火煨煮，鲜香浓郁。' },
+      { id: 'mlxg', name: '麻辣香锅', category: '菜肴', price: 85, tags: ['辣', '咸'], sprite: 'dish-sprite dish-sprite-2', pos: '74.36% 28.17%', desc: '多种时蔬肉类猛火翻炒，麻辣鲜香，越吃越过瘾。' },
+      { id: 'tzr', name: '坛子肉', category: '菜肴', price: 85, tags: ['甜', '肉食'], sprite: 'dish-sprite dish-sprite-2', pos: '6.44% 49.75%', desc: '色泽红亮，肥而不腻，入口即化的经典坛子肉。' },
+      { id: 'gwsl', name: '果味沙拉', category: '菜肴', price: 80, tags: ['酸', '素食'], sprite: 'dish-sprite dish-sprite-2', pos: '39.72% 49.75%', desc: '鲜果与脆蔬搭配酸甜酱汁，清爽解腻。' },
+      { id: 'krc', name: '烤肉串', category: '菜肴', price: 60, tags: ['辣'], sprite: 'dish-sprite dish-sprite-2', pos: '74.61% 48.00%', desc: '炭火炙烤至焦香四溢，撒上秘制香料，风味十足。' },
+      { id: 'sclr', name: '酸菜鳞肉', category: '菜肴', price: 55, tags: ['酸'], sprite: 'dish-sprite dish-sprite-2', pos: '6.64% 71.28%', desc: '老坛酸菜搭配细嫩鳞肉，酸辣爽口，十分开胃。' },
+      { id: 'zst', name: '炸薯条', category: '菜肴', price: 55, tags: ['咸'], sprite: 'dish-sprite dish-sprite-2', pos: '39.72% 71.78%', desc: '金黄酥脆，外脆内绵，佐以番茄酱风味更佳。' },
+      { id: 'lxrs', name: '鳞香肉丝', category: '菜肴', price: 36, tags: ['甜'], sprite: 'dish-sprite dish-sprite-2', pos: '74.66% 71.78%', desc: '肉丝滑嫩，酱香与微甜交融，十分下饭。' },
+      { id: 'qzbg', name: '茄汁白瓜', category: '菜肴', price: 32, tags: ['酸', '素食'], sprite: 'dish-sprite dish-sprite-2', pos: '6.19% 93.35%', desc: '白瓜吸饱浓郁番茄汁，酸甜软糯。' },
+      { id: 'xjlr', name: '香煎鳞肉', category: '菜肴', price: 28, tags: ['咸', '水产'], sprite: 'dish-sprite dish-sprite-2', pos: '40.12% 93.20%', desc: '两面煎至金黄微焦，锁住鲜嫩汁水。' },
+      { id: 'fqcd', name: '番茄炒蛋', category: '菜肴', price: 12, tags: ['家常'], sprite: 'dish-sprite dish-sprite-2', pos: '74.66% 93.80%', desc: '经典家常小炒，酸甜开胃，百吃不厌。' },
 
-      // 图2：甜品 3 道 + 菜肴 12 道 (QQ截图20261230013937.png)
-      { id: 'xlcb', name: '咸酪脆饼', cat: '甜品', price: 36, tags: ['咸'], sprite: 'dish-sprite-2', pos: '6.69% 6.40%', desc: '香脆饼底搭配微咸奶酪，酥香迷人。' },
-      { id: 'xndd', name: '鲜奶炖蛋', cat: '甜品', price: 32, tags: ['甜', '奶香'], sprite: 'dish-sprite-2', pos: '40.17% 6.05%', desc: '嫩滑如凝脂，奶香与蛋香完美融合。' },
-      { id: 'nmlg', name: '糯米凉糕', cat: '甜品', price: 30, tags: ['清甜'], sprite: 'dish-sprite-2', pos: '74.26% 6.60%', desc: '软糯冰凉，夏日消暑之选。' },
-      { id: 'tcbl', name: '糖醋宝鳞', cat: '菜肴', price: 115, tags: ['雅致', '水产'], sprite: 'dish-sprite-2', pos: '6.79% 27.72%', desc: '外酥里嫩，糖醋汁色泽红亮，庄内镇店名菜。' },
-      { id: 'fsq', name: '福寿全', cat: '菜肴', price: 110, tags: ['鲜', '滋补'], sprite: 'dish-sprite-2', pos: '40.12% 27.72%', desc: '山珍海味共聚一盅，香气四溢。' },
-      { id: 'mlxg', name: '麻辣香锅', cat: '菜肴', price: 85, tags: ['辣', '咸'], sprite: 'dish-sprite-2', pos: '74.36% 28.17%', desc: '麻辣鲜香，料足味厚，极为下饭。' },
-      { id: 'tzr', name: '坛子肉', cat: '菜肴', price: 85, tags: ['甜', '肉食'], sprite: 'dish-sprite-2', pos: '6.44% 49.75%', desc: '慢火焖煮，肥而不腻，入口即化。' },
-      { id: 'gwsl', name: '果味沙拉', cat: '菜肴', price: 80, tags: ['酸', '素食'], sprite: 'dish-sprite-2', pos: '39.72% 49.75%', desc: '鲜切时令果蔬，清爽脆嫩。' },
-      { id: 'krc', name: '烤肉串', cat: '菜肴', price: 60, tags: ['辣'], sprite: 'dish-sprite-2', pos: '74.61% 48.00%', desc: '炭火直烤，焦香四溢，烟火气十足。' },
-      { id: 'sclr', name: '酸菜鳞肉', cat: '菜肴', price: 55, tags: ['酸'], sprite: 'dish-sprite-2', pos: '6.64% 71.28%', desc: '酸菜爽脆开胃，鳞肉滑嫩鲜美。' },
-      { id: 'zst', name: '炸薯条', cat: '菜肴', price: 55, tags: ['咸'], sprite: 'dish-sprite-2', pos: '39.72% 71.78%', desc: '金黄酥脆，蘸酱风味更佳。' },
-      { id: 'lxrs', name: '鳞香肉丝', cat: '菜肴', price: 36, tags: ['甜'], sprite: 'dish-sprite-2', pos: '74.66% 71.78%', desc: '丝丝入味，酱香微甜，老少皆宜。' },
-      { id: 'qzbg', name: '茄汁白瓜', cat: '菜肴', price: 32, tags: ['酸甜'], sprite: 'dish-sprite-2', pos: '6.19% 93.35%', desc: '浓郁茄汁裹满软糯白瓜。' },
-      { id: 'xjlr', name: '香煎鳞肉', cat: '菜肴', price: 28, tags: ['咸香'], sprite: 'dish-sprite-2', pos: '40.12% 93.20%', desc: '两面煎至金黄，皮脆肉嫩。' },
-      { id: 'fqcd', name: '番茄炒蛋', cat: '菜肴', price: 12, tags: ['家常'], sprite: 'dish-sprite-2', pos: '74.66% 93.80%', desc: '最抚凡人心的经典滋味。' },
+      // 图 3：菜肴 1 道 + 主食 12 道（已锁定精准坐标）
+      { id: 'hjtds', name: '红椒土豆丝', category: '菜肴', price: 12, tags: ['爽脆'], sprite: 'dish-sprite dish-sprite-3', pos: '6.34% 6.10%', desc: '刀工细腻、大火快炒，清脆爽口。' },
+      { id: 'jlrj', name: '界龙肉卷', category: '主食', price: 125, tags: ['肉食', '美观'], sprite: 'dish-sprite dish-sprite-3', pos: '40.32% 6.40%', desc: '酥皮卷入满满肉馅与时蔬，切片精美，口感扎实。' },
+      { id: 'lmcs', name: '老麻抄手', category: '主食', price: 100, tags: ['咸', '辣'], sprite: 'dish-sprite dish-sprite-3', pos: '74.66% 5.70%', desc: '皮薄馅大，浸在红油麻椒汤中，麻辣鲜香。' },
+      { id: 'zzlrj', name: '至臻鳞肉卷', category: '主食', price: 85, tags: ['酸', '鲜'], sprite: 'dish-sprite dish-sprite-3', pos: '6.49% 27.72%', desc: '饱满鳞肉卷搭配清爽配菜，酸鲜不腻。' },
+      { id: 'bbf', name: '八宝饭', category: '主食', price: 80, tags: ['甜', '美观'], sprite: 'dish-sprite dish-sprite-3', pos: '40.37% 27.72%', desc: '糯米软糯香甜，点缀各色果脯坚果，寓意吉祥。' },
+      { id: 'wzbm', name: '豌杂拌面', category: '主食', price: 60, tags: ['辣'], sprite: 'dish-sprite dish-sprite-3', pos: '74.66% 27.72%', desc: '绵密豌豆与香浓杂酱拌匀，面条筋道入味。' },
+      { id: 'lrsj', name: '鳞肉水饺', category: '主食', price: 55, tags: ['鲜'], sprite: 'dish-sprite dish-sprite-3', pos: '6.64% 49.65%', desc: '鲜嫩多汁的鳞肉馅水饺，一口一个鲜美。' },
+      { id: 'szf', name: '手抓饭', category: '主食', price: 50, tags: ['咸'], sprite: 'dish-sprite dish-sprite-3', pos: '40.42% 48.85%', desc: '米粒吸饱肉香与油脂，颗粒分明，越嚼越香。' },
+      { id: 'qcysz', name: '青菜养生粥', category: '主食', price: 36, tags: ['清淡'], sprite: 'dish-sprite dish-sprite-3', pos: '74.66% 49.75%', desc: '白粥绵稠，佐以脆嫩青菜，清淡养胃。' },
+      { id: 'jgzj', name: '菌菇蒸饺', category: '主食', price: 32, tags: ['鲜', '素食'], sprite: 'dish-sprite dish-sprite-3', pos: '6.59% 71.43%', desc: '蒸笼热气腾腾，菌菇鲜香四溢。' },
+      { id: 'yycf', name: '缘缘菜饭', category: '主食', price: 28, tags: ['招牌'], sprite: 'dish-sprite dish-sprite-3', pos: '39.72% 71.78%', desc: '缘缘庄人气菜饭，翠绿时蔬与米饭完美融合。' },
+      { id: 'sgsm', name: '手擀素面', category: '主食', price: 12, tags: ['素食'], sprite: 'dish-sprite dish-sprite-3', pos: '74.66% 71.78%', desc: '筋道手擀面搭配荷包蛋与清汤，简单温暖。' },
+      { id: 'rbz', name: '肉包子', category: '主食', price: 12, tags: ['咸', '肉食'], sprite: 'dish-sprite dish-sprite-3', pos: '6.44% 92.05%', desc: '松软面皮包裹多汁肉馅，刚出笼最是诱人。' },
 
-      // 图3：菜肴 1 道 + 主食 12 道 (QQ截图20261230013958.png)
-      { id: 'hjtds', name: '红椒土豆丝', cat: '菜肴', price: 12, tags: ['脆爽'], sprite: 'dish-sprite-3', pos: '6.34% 6.10%', desc: '刀工细腻，大火快炒，酸辣爽脆。' },
-      { id: 'jlrj', name: '界龙肉卷', cat: '主食', price: 125, tags: ['肉食', '美观'], sprite: 'dish-sprite-3', pos: '40.32% 6.40%', desc: '薄饼卷满鲜香肉馅，切面精致诱人。' },
-      { id: 'lmcs', name: '老麻抄手', cat: '主食', price: 100, tags: ['咸', '辣'], sprite: 'dish-sprite-3', pos: '74.66% 5.70%', desc: '红油麻辣浓郁，抄手皮薄馅足。' },
-      { id: 'zzlrj', name: '至臻鳞肉卷', cat: '主食', price: 85, tags: ['酸', '鲜'], sprite: 'dish-sprite-3', pos: '6.49% 27.72%', desc: '鲜嫩鳞肉搭配爽口时蔬，口感层次分明。' },
-      { id: 'bbf', name: '八宝饭', cat: '主食', price: 80, tags: ['甜', '美观'], sprite: 'dish-sprite-3', pos: '40.37% 27.72%', desc: '八种珍果铺面，糯米香甜软糯。' },
-      { id: 'wzbm', name: '豌杂拌面', cat: '主食', price: 60, tags: ['辣'], sprite: 'dish-sprite-3', pos: '74.66% 27.72%', desc: '豌豆绵密，杂酱香浓，拌匀后每根面都挂汁。' },
-      { id: 'lrsj', name: '鳞肉水饺', cat: '主食', price: 55, tags: ['鲜'], sprite: 'dish-sprite-3', pos: '6.64% 49.65%', desc: '现包现煮，咬开汁水充盈。' },
-      { id: 'szf', name: '手抓饭', cat: '主食', price: 50, tags: ['咸'], sprite: 'dish-sprite-3', pos: '40.42% 48.85%', desc: '米粒油亮分明，肉香与果干香交融。' },
-      { id: 'qcysz', name: '青菜养生粥', cat: '主食', price: 36, tags: ['清淡'], sprite: 'dish-sprite-3', pos: '74.66% 49.75%', desc: '米粥绵绸，青菜翠绿，暖心暖胃。' },
-      { id: 'jgzj', name: '菌菇蒸饺', cat: '主食', price: 32, tags: ['鲜香'], sprite: 'dish-sprite-3', pos: '6.59% 71.43%', desc: '山菌鲜美多汁，蒸屉上桌热气腾腾。' },
-      { id: 'yycf', name: '缘缘菜饭', cat: '主食', price: 28, tags: ['招牌'], sprite: 'dish-sprite-3', pos: '39.72% 71.78%', desc: '缘缘庄人气主食，清香爽口。' },
-      { id: 'sgsm', name: '手擀素面', cat: '主食', price: 12, tags: ['家常'], sprite: 'dish-sprite-3', pos: '74.66% 71.78%', desc: '筋道手擀面配煎蛋，朴实却满足。' },
-      { id: 'rbz', name: '肉包子', cat: '主食', price: 12, tags: ['经典'], sprite: 'dish-sprite-3', pos: '6.44% 92.05%', desc: '松软宣腾，肉馅鲜香多汁。' },
+      // 图 4：饮品 8 道（已锁定精准坐标）
+      { id: 'pzxm', name: '瓶装霞莓饮', category: '饮品', price: 60, tags: ['果香'], sprite: 'dish-sprite-d1', pos: '8.45% 5.00%', desc: '冰爽酸甜的霞莓果汁，色泽粉嫩如晚霞。' },
+      { id: 'cnptl', name: '陈酿葡萄露', category: '饮品', price: 60, tags: ['酒香'], sprite: 'dish-sprite-d1', pos: '62.45% 5.05%', desc: '精选葡萄陈酿而成，果香与醇厚酒香交织。' },
+      { id: 'cqlj', name: '潮前龙井', category: '饮品', price: 60, tags: ['茶香'], sprite: 'dish-sprite-d1', pos: '8.45% 34.45%', desc: '茶汤清亮翠绿，入口微苦回甘，余韵悠长。' },
+      { id: 'pzyzsn', name: '瓶装优质兽奶', category: '饮品', price: 35, tags: ['奶香'], sprite: 'dish-sprite-d1', pos: '62.60% 34.45%', desc: '香浓醇厚的优质兽奶，营养又顺滑。' },
+      { id: 'yrj', name: '游人酒', category: '饮品', price: 35, tags: ['酒香'], sprite: 'dish-sprite-d1', pos: '7.25% 64.00%', desc: '江湖游人最爱的小坛佳酿，入口绵柔。' },
+      { id: 'lhxc', name: '梨花香茶', category: '饮品', price: 35, tags: ['茶香'], sprite: 'dish-sprite-d1', pos: '62.60% 64.00%', desc: '清幽梨花入茶，花香与茶香相得益彰。' },
+      { id: 'pzcz', name: '瓶装脆蔗汁', category: '饮品', price: 20, tags: ['清甜'], sprite: 'dish-sprite-d1', pos: '8.55% 92.25%', desc: '鲜榨脆蔗清甜解渴，清爽无比。' },
+      { id: 'ymz', name: '玉米汁', category: '饮品', price: 20, tags: ['香甜'], sprite: 'dish-sprite-d1', pos: '62.60% 92.60%', desc: '温热香甜的鲜榨玉米汁，口感丝滑。' },
 
-      // 图4：饮品 8 道 (QQ截图20261230020703.png)
-      { id: 'pzxmy', name: '瓶装霞莓饮', cat: '饮品', price: 60, tags: ['果香'], sprite: 'dish-sprite-d1', pos: '8.45% 5.00%', desc: '晚霞般粉嫩的莓果特饮，酸甜清新。' },
-      { id: 'cnptl', name: '陈酿葡萄露', cat: '饮品', price: 60, tags: ['酒香'], sprite: 'dish-sprite-d1', pos: '62.45% 5.05%', desc: '醇厚果酒香气，小酌微醺刚刚好。' },
-      { id: 'cqlj', name: '潮前龙井', cat: '饮品', price: 60, tags: ['茶香'], sprite: 'dish-sprite-d1', pos: '8.45% 34.45%', desc: '清香甘冽，回味悠长。' },
-      { id: 'pzyzsn', name: '瓶装优质兽奶', cat: '饮品', price: 35, tags: ['奶香'], sprite: 'dish-sprite-d1', pos: '62.60% 34.45%', desc: '浓醇丝滑，营养满满。' },
-      { id: 'yrj', name: '游人酒', cat: '饮品', price: 35, tags: ['酒香'], sprite: 'dish-sprite-d1', pos: '7.25% 64.00%', desc: '陶坛封酿，江湖客最爱。' },
-      { id: 'lhxc', name: '梨花香茶', cat: '饮品', price: 35, tags: ['茶香'], sprite: 'dish-sprite-d1', pos: '62.45% 64.00%', desc: '梨花瓣浮于茶汤，清雅芬芳。' },
-      { id: 'pzczz', name: '瓶装脆蔗汁', cat: '饮品', price: 20, tags: ['清甜'], sprite: 'dish-sprite-d1', pos: '8.55% 92.25%', desc: '鲜榨脆蔗，冰凉爽口。' },
-      { id: 'ymz', name: '玉米汁', cat: '饮品', price: 20, tags: ['香甜'], sprite: 'dish-sprite-d1', pos: '62.60% 92.60%', desc: '金黄顺滑，满满谷物香气。' },
+      // 图 5：饮品 2 道（已锁定精准坐标 + 放大 1650% 280%）
+      { id: 'pzsn', name: '瓶装兽奶', category: '饮品', price: 10, tags: ['奶香'], sprite: 'dish-sprite-d2', pos: '9.05% 50.10%', desc: '经典基础款兽奶，醇厚微甜。' },
+      { id: 'dwsc', name: '大碗碎茶', category: '饮品', price: 10, tags: ['茶香'], sprite: 'dish-sprite-d2', pos: '61.45% 50.00%', desc: '实惠大碗碎茶，解腻又提神。' },
 
-      // 图5：饮品 2 道 (QQ截图20261230020714.png)
-      { id: 'pzsn', name: '瓶装兽奶', cat: '饮品', price: 10, tags: ['奶香'], sprite: 'dish-sprite-d2', pos: '15.00% 50.00%', desc: '日常经典饮品，香醇可口。' },
-      { id: 'dwsc', name: '大碗碎茶', cat: '饮品', price: 10, tags: ['茶香'], sprite: 'dish-sprite-d2', pos: '65.00% 50.00%', desc: '粗陶大碗盛满热茶，解腻消食。' },
-
-      // 「？？？」分类：4 道神秘菜品
-      { id: 'xlgdfn', name: '叙拉古人的愤怒', cat: '？？？', price: 88, tags: ['禁忌', '甜'], sprite: 'dish-sprite-single', pos: 'center', img: './ScreenShot_2026-12-30_030730_457.png', desc: '通心粉淋满浓稠巧克力酱，传说会让每一位叙拉古人瞬间血压飙升。' },
-      { id: 'cspgp', name: '叉烧苹果派', cat: '？？？', price: 72, tags: ['咸甜', '酥脆'], sprite: 'dish-sprite-single', pos: 'center', img: './ScreenShot_2026-12-30_030943_331.png', desc: '金黄酥皮下包裹着叉烧与焦糖苹果馅，奇妙却意外上头的味道。' },
-      { id: 'xkdmb', name: '小刻的蜜饼山', cat: '？？？', price: 98, tags: ['蜂蜜', '管饱'], sprite: 'dish-sprite-single', pos: 'center', img: './ScreenShot_2026-12-30_031211_147.png', desc: '焦香酥脆的蜜饼堆成小山，甜度超标，吃之前请先确认附近有没有刻俄柏。' },
-      { id: 'dfxgcf', name: '东方馅挂炒饭', cat: '？？？', price: 66, tags: ['金字塔', 'ALL'], sprite: 'dish-sprite-single', pos: 'center', img: './ScreenShot_2026-12-30_031438_111.png', desc: '仿佛自带打码滤镜的神秘炒饭，唯有勇者敢于揭开它的真面目。' }
+      // 分类：？？？ 4 道神秘菜品
+      { id: 'slgrdfn', name: '叙拉古人的愤怒', category: '？？？', price: 99, tags: ['神秘', '震撼'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030730_457.png', desc: '传说中足以让叙拉古人瞬间失语的神秘组合，挑战你的味蕾极限。' },
+      { id: 'cspgp', name: '叉烧苹果派', category: '？？？', price: 88, tags: ['神秘', '酥脆'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030943_331.png', desc: '金黄酥皮下竟然同时藏着苹果馅与叉烧肉，意想不到的奇妙风味。' },
+      { id: 'xkdmbs', name: '小刻的蜜饼山', category: '？？？', price: 77, tags: ['神秘', '超甜'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031211_147.png', desc: '堆成小山般的焦糖蜜饼，甜度爆表，深受贪吃小狗的喜爱。' },
+      { id: 'dfxgcf', name: '东方馅挂炒饭', category: '？？？', price: 66, tags: ['金字塔', 'ALL'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031438_111.png', desc: '仿佛自带打码滤镜的神秘炒饭，唯有勇者敢于揭开它的真面目。' }
     ];
 
-    // ===== 3. 食客评语数据 =====
-    let REVIEWS = [
-      { user: '武陵青衫客', score: 5, time: '2小时前', text: '糖醋宝鳞和界龙肉卷简直绝配！配一壶梨花香茶，坐一下午都不想走。', likes: 48 },
-      { user: '晚风吹糖画', score: 5, time: '5小时前', text: '“银耳莲子”羹炖得太润了，雪纱蛋黄月饼一口下去沙沙的，甜咸党狂喜！', likes: 36 },
-      { user: '烟火人间行', score: 5, time: '昨天', text: '老麻抄手和麻辣香锅都很够味，辣得过瘾，最后来碗豆沙汤圆收尾刚刚好。', likes: 29 },
-      { user: '画卷守夜人', score: 4, time: '2天前', text: '烤肉串烟火气十足，缘缘菜饭分量也实诚，就是饭点人有点多。', likes: 18 },
-      { user: '山茶煮酒', score: 5, time: '3天前', text: '游人酒配坛子肉，这才是武陵城的正确打开方式！', likes: 24 },
-      { user: '南窗听雨', score: 5, time: '4天前', text: '簇锦豆腐羹刀工太细了，汤清味美，长辈非常喜欢。', likes: 15 },
-      { user: '小满胜万全', score: 5, time: '5天前', text: '红蕊奶酪蛋糕颜值和味道都在线，瓶装霞莓饮也超好喝！', likes: 21 },
-      { user: '北街旧书摊', score: 4, time: '6天前', text: '手擀素面只要12烟火钱，加个大碗碎茶，简单又舒服。', likes: 12 },
-      { user: '云深不知处', score: 5, time: '1周前', text: '福寿全用料非常扎实，喝一口汤感觉整个人都暖起来了。', likes: 31 },
-      { user: '长安雪', score: 5, time: '1周前', text: '每次路过武陵城都会来缘缘庄打卡，菜品齐全，盲点不踩雷。', likes: 40 }
+    const REVIEWS = [
+      { user: '武陵过客', score: 5, time: '2天前', text: '推开缘缘庄的卷轴瞬间就被氛围感击中了，簇锦豆腐羹鲜得眉毛都要掉了！', likes: 24 },
+      { user: '青衫食仙', score: 5, time: '3天前', text: '老麻抄手和游人酒绝配，烟火钱花得明明白白，下回还来打卡。', likes: 19 },
+      { user: '甜食控阿满', score: 5, time: '5天前', text: '红蕊奶酪蛋糕和雪纱蛋黄月饼都很惊艳，甜而不腻。', likes: 15 },
+      { user: '画卷旅人', score: 4, time: '1周前', text: '缘缘菜饭香气扑鼻，环境安静雅致，唯一缺点是太火了容易抢不到座。', likes: 11 },
+      { user: '勇气试吃员', score: 5, time: '1周前', text: '鼓起勇气点了“叙拉古人的愤怒”，吃完只能说……太有记忆点了！', likes: 32 },
+      { user: '小刻爱吃蜜饼', score: 5, time: '2周前', text: '蜜饼山超好吃！一次能吃三座！', likes: 27 },
+      { user: '清茶淡饭', score: 5, time: '2周前', text: '潮前龙井回甘极佳，配上一份糯米凉糕，坐一下午都嫌短。', likes: 9 },
+      { user: '北风刀客', score: 4, time: '3周前', text: '界龙肉卷分量十足，吃完浑身暖和。', likes: 8 },
+      { user: '烟火人间', score: 5, time: '1个月前', text: '没想到游戏里的味道也能做得这么地道，值得五颗星！', likes: 14 },
+      { user: '神秘食评家', score: 5, time: '1个月前', text: '东方馅挂炒饭确实名不虚传，建议亲自来体验。', likes: 21 }
     ];
 
-    // 状态变量
-    let currentCat = '全部';
+    const CATEGORIES = ['全部', '汤羹', '甜品', '菜肴', '主食', '饮品', '？？？'];
+    let currentCategory = '全部';
     let showAllDishes = false;
     let showAllReviews = false;
     let selectedRate = 5;
+
+    // 微调模式状态
     let debugMode = false;
     let selectedDishId = null;
 
-    // 轻提示
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.add('hidden'), 2000);
+      t.classList.remove('opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2000);
     }
 
-    // 渲染菜品列表
+    function renderCategoryTabs() {
+      const wrap = document.getElementById('category-tabs');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === currentCategory;
+        return `<button data-cat="${cat}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+          active
+            ? 'bg-[#8E1F1A] text-[#F8F3E8] shadow-sm'
+            : 'bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5'
+        }">${cat}</button>`;
+      }).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.cat;
+          showAllDishes = false;
+          renderCategoryTabs();
+          renderDishes();
+        });
+      });
+    }
+
     function renderDishes() {
       const grid = document.getElementById('dishes-grid');
-      const filtered = currentCat === '全部' ? DISHES : DISHES.filter(d => d.cat === currentCat);
-      const list = showAllDishes ? filtered : filtered.slice(0, 6);
+      const filtered = currentCategory === '全部'
+        ? DISHES
+        : DISHES.filter(d => d.category === currentCategory);
+      const list = showAllDishes ? filtered : filtered.slice(0, 9);
 
       grid.innerHTML = list.map(d => {
-        const isSel = debugMode && selectedDishId === d.id ? 'debug-selected' : '';
-        const bgStyle = d.img ? `background-image: url('${d.img}'); background-position: center; background-size: cover;` : `background-position: ${d.pos};`;
+        const spriteStyle = d.img
+          ? `background-image: url('${d.img}');`
+          : `background-position: ${d.pos};`;
+        const selectedCls = debugMode && selectedDishId === d.id ? 'debug-selected' : '';
         return `
-          <div class="dish-card ${isSel} flex items-center gap-3 p-2.5 rounded-2xl bg-[#F8F3E8]/80 hover:bg-[#F3EBD8] border border-[#D4A853]/35 cursor-pointer transition active:scale-[0.98]" data-id="${d.id}">
-            <div class="w-16 h-16 shrink-0 rounded-xl border border-[#D4A853]/50 shadow-inner ${d.sprite}" style="${bgStyle}"></div>
-            <div class="min-w-0 flex-1">
+          <div data-id="${d.id}" class="dish-card ${selectedCls} flex items-center gap-3 p-3 rounded-2xl bg-white/90 border border-[#D4A853]/40 shadow-sm hover:shadow-md hover:border-[#8E1F1A]/40 cursor-pointer transition active:scale-[0.98]">
+            <div class="${d.sprite} w-20 h-20 rounded-xl shrink-0 shadow-inner" style="${spriteStyle}"></div>
+            <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between gap-1">
                 <h4 class="font-serif-sc font-bold text-sm text-[#2B211B] truncate">${d.name}</h4>
-                <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[#C43A2E]/10 text-[#C43A2E] font-medium">${d.cat}</span>
+                <span class="text-xs font-bold text-[#C43A2E] shrink-0">${d.price}<span class="text-[9px] font-normal text-[#6E5C52] ml-0.5">烟火钱</span></span>
               </div>
               <div class="flex flex-wrap gap-1 mt-1">
-                ${d.tags.map(tag => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white text-[#6E5C52] border border-[#D4A853]/30">${tag}</span>`).join('')}
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#8E1F1A]/10 text-[#8E1F1A]">${d.category}</span>
+                ${d.tags.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFE8D8] text-[#6E5C52]">${t}</span>`).join('')}
               </div>
-              <div class="text-xs font-bold text-[#8E1F1A] mt-1.5">${d.price} <span class="text-[10px] font-normal text-[#6E5C52]">烟火钱</span></div>
+              <p class="text-[11px] text-[#6E5C52] mt-1.5 line-clamp-1">${d.desc}</p>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
-      // 绑定卡片点击事件
+      const toggleBtn = document.getElementById('toggle-dishes-btn');
+      if (filtered.length <= 9) {
+        toggleBtn.classList.add('hidden');
+      } else {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = showAllDishes ? '收起部分佳肴' : `展开全部佳肴（共 ${filtered.length} 道）`;
+      }
+
       grid.querySelectorAll('.dish-card').forEach(card => {
         card.addEventListener('click', () => {
           const id = card.dataset.id;
           if (debugMode) {
             selectedDishId = id;
-            const dish = DISHES.find(x => x.id === id);
-            document.getElementById('debug-info').textContent = `${dish.name}: '${dish.pos}'`;
+            const d = DISHES.find(x => x.id === id);
+            document.getElementById('debug-info').textContent = `${d.name}: '${d.pos || '单图'}'`;
             renderDishes();
-          } else {
-            openDishModal(id);
+            return;
           }
+          openDishModal(id);
         });
       });
-
-      const toggleBtn = document.getElementById('toggle-dishes-btn');
-      if (filtered.length <= 6) {
-        toggleBtn.classList.add('hidden');
-      } else {
-        toggleBtn.classList.remove('hidden');
-        toggleBtn.textContent = showAllDishes ? '收起佳肴列表' : `展开全部佳肴（共 ${filtered.length} 道）`;
-      }
     }
 
-    // 打开菜品详情弹窗
     function openDishModal(id) {
       const d = DISHES.find(x => x.id === id);
       if (!d) return;
-      document.getElementById('modal-cat').textContent = d.cat;
-      document.getElementById('modal-name').textContent = d.name;
-      document.getElementById('modal-price').textContent = `${d.price} 烟火钱`;
-      document.getElementById('modal-desc').textContent = d.desc;
-      document.getElementById('modal-tags').innerHTML = d.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-[#D4A853]/40 text-[#6E5C52]">${t}</span>`).join('');
-      const spriteEl = document.getElementById('modal-sprite');
-      spriteEl.className = `w-32 h-32 rounded-2xl border-2 border-[#D4A853]/60 shadow-inner mb-4 ${d.sprite}`;
-      if (d.img) {
-        spriteEl.style.backgroundImage = `url('${d.img}')`;
-        spriteEl.style.backgroundSize = 'cover';
-        spriteEl.style.backgroundPosition = 'center';
-      } else {
-        spriteEl.style.backgroundImage = '';
-        spriteEl.style.backgroundSize = '';
-        spriteEl.style.backgroundPosition = d.pos;
-      }
-
       const modal = document.getElementById('dish-modal');
+      const sp = document.getElementById('modal-sprite');
+      sp.className = `${d.sprite} w-40 h-40 rounded-2xl shadow-md`;
+      sp.style.cssText = d.img ? `background-image: url('${d.img}');` : `background-position: ${d.pos};`;
+      document.getElementById('modal-name').textContent = d.name;
+      document.getElementById('modal-price').textContent = d.price;
+      document.getElementById('modal-desc').textContent = d.desc;
+      document.getElementById('modal-tags').innerHTML = [d.category, ...d.tags]
+        .map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#8E1F1A]/10 text-[#8E1F1A]">${t}</span>`)
+        .join('');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    // 渲染评分摘要
     function renderRatingSummary() {
       const avg = (REVIEWS.reduce((s, r) => s + r.score, 0) / REVIEWS.length).toFixed(1);
-      document.getElementById('avg-score-num').textContent = avg;
-      renderStarRow(document.getElementById('header-stars'), Number(avg), 18);
-      document.getElementById('review-count-badge').textContent = `共 ${REVIEWS.length} 条评语`;
+      document.getElementById('hero-score').textContent = avg;
+      document.getElementById('hero-review-count').textContent = `${REVIEWS.length} 条食客评语`;
+      renderStarRow(document.getElementById('hero-star-row'), Number(avg), 18);
     }
 
-    // 渲染评论区打分选择器
     function renderRatePicker() {
-      const picker = document.getElementById('rate-picker');
+      const wrap = document.getElementById('rate-picker');
+      if (!wrap) return;
       let html = '';
       for (let i = 1; i <= 5; i++) {
-        html += `<span data-rate="${i}" class="inline-block transition active:scale-90">${createCustomStarSVG(18, i <= selectedRate)}</span>`;
+        html += `<span data-rate="${i}" class="inline-block transition active:scale-90">${createCustomStarSVG(20, i <= selectedRate)}</span>`;
       }
-      picker.innerHTML = html;
-      picker.querySelectorAll('span[data-rate]').forEach(el => {
+      wrap.innerHTML = html;
+      wrap.querySelectorAll('span').forEach(el => {
         el.addEventListener('click', () => {
           selectedRate = Number(el.dataset.rate);
           renderRatePicker();
@@ -497,131 +646,95 @@
       });
     }
 
-    // 渲染评论列表
     function renderReviews() {
-      const listEl = document.getElementById('reviews-list');
-      const visible = showAllReviews ? REVIEWS : REVIEWS.slice(0, 3);
-      listEl.innerHTML = visible.map((r, idx) => `
-        <div class="p-3.5 rounded-2xl bg-[#F8F3E8]/70 border border-[#D4A853]/30">
+      const list = showAllReviews ? REVIEWS : REVIEWS.slice(0, 4);
+      const wrap = document.getElementById('reviews-list');
+      wrap.innerHTML = list.map((r, idx) => `
+        <div class="rounded-2xl bg-white/90 border border-[#D4A853]/40 p-4 space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-[#8E1F1A] text-[#F8F3E8] flex items-center justify-center font-serif-sc text-xs font-bold">${r.user[0]}</div>
-              <div>
-                <div class="text-xs font-bold text-[#2B211B]">${r.user}</div>
-                <div class="text-[10px] text-[#6E5C52]">${r.time}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-0.5">${Array.from({ length: 5 }, (_, i) => createCustomStarSVG(14, i < r.score)).join('')}</div>
+            <span class="text-xs font-bold text-[#2B211B]">${r.user}</span>
+            <span class="text-[10px] text-[#8E7D72]">${r.time}</span>
           </div>
-          <p class="text-xs text-[#2B211B]/90 leading-relaxed mt-2.5">${r.text}</p>
-          <div class="flex justify-end mt-2">
-            <button data-like="${idx}" class="like-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-[#D4A853]/40 text-[#6E5C52] hover:text-[#C43A2E] transition">
+          <div class="flex items-center gap-0.5">${Array.from({ length: 5 }, (_, i) => createCustomStarSVG(14, i < r.score)).join('')}</div>
+          <p class="text-xs text-[#4A3C34] leading-relaxed">${r.text}</p>
+          <div class="flex justify-end">
+            <button data-like="${idx}" class="like-btn text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE8D8] text-[#6E5C52] hover:bg-[#8E1F1A]/10 hover:text-[#8E1F1A] transition">
               赞 ${r.likes}
             </button>
           </div>
         </div>
       `).join('');
 
-      listEl.querySelectorAll('.like-btn').forEach(btn => {
+      wrap.querySelectorAll('.like-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.like);
-          REVIEWS[i].likes += 1;
+          const idx = Number(btn.dataset.like);
+          REVIEWS[idx].likes += 1;
           renderReviews();
         });
       });
 
       const toggleBtn = document.getElementById('toggle-reviews-btn');
-      toggleBtn.textContent = showAllReviews ? '收起评语' : `展开全部评语（共 ${REVIEWS.length} 条）`;
+      toggleBtn.textContent = showAllReviews ? '收起部分评语' : `展开全部评语（共 ${REVIEWS.length} 条）`;
     }
 
-    // 音频控制与淡入逻辑（无五音阶兜底）
+    // ===== 3. 音频系统（无五音阶兜底） =====
     function initAudioSystem() {
       const audio = document.getElementById('bgm-audio');
       const welcome = document.getElementById('welcome-overlay');
       const enterBtn = document.getElementById('enter-btn');
-      const musicBtn = document.getElementById('music-toggle-btn');
+      const toggleBtn = document.getElementById('music-toggle-btn');
       const disc = document.getElementById('music-disc');
       const statusText = document.getElementById('music-status-text');
 
-      function updateUI(playing) {
-        if (playing) {
-          disc.classList.add('music-spinning');
-          statusText.textContent = '音律已启';
-        } else {
-          disc.classList.remove('music-spinning');
-          statusText.textContent = '已静音';
-        }
+      function syncMusicUI() {
+        const playing = !audio.paused && !audio.muted;
+        statusText.textContent = playing ? '音律已启' : '音律已静';
+        if (playing) disc.classList.add('spin-slow');
+        else disc.classList.remove('spin-slow');
       }
 
       function fadeInPlay() {
-        audio.volume = 0;
-        const p = audio.play();
-        if (p !== undefined) {
-          p.then(() => {
-            updateUI(true);
-            let v = 0;
-            const timer = setInterval(() => {
-              v += 0.1;
-              if (v >= 0.8) {
-                audio.volume = 0.8;
-                clearInterval(timer);
-              } else {
-                audio.volume = v;
-              }
-            }, 80);
-          }).catch(() => {
-            updateUI(false);
-          });
-        }
-      }
-
-      enterBtn.addEventListener('click', () => {
         welcome.classList.add('hidden');
         welcome.classList.remove('flex');
-        fadeInPlay();
-      });
+        audio.volume = 0;
+        audio.play().then(() => {
+          let v = 0;
+          const timer = setInterval(() => {
+            v = Math.min(1, v + 0.125);
+            audio.volume = v;
+            if (v >= 1) clearInterval(timer);
+          }, 100);
+          syncMusicUI();
+        }).catch(() => {
+          syncMusicUI();
+        });
+      }
 
-      musicBtn.addEventListener('click', () => {
+      enterBtn.addEventListener('click', fadeInPlay);
+      toggleBtn.addEventListener('click', () => {
         if (audio.paused) {
-          fadeInPlay();
+          audio.play().then(syncMusicUI).catch(() => showToast('当前环境暂无音频文件'));
         } else {
           audio.pause();
-          updateUI(false);
+          syncMusicUI();
         }
       });
     }
 
-    // 初始化
+    // ===== 4. 初始化与交互绑定 =====
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('total-dish-count').textContent = DISHES.length;
+      initAudioSystem();
       renderRatingSummary();
       renderRatePicker();
+      renderCategoryTabs();
       renderDishes();
       renderReviews();
-      initAudioSystem();
 
-      // 分类标签切换
-      document.querySelectorAll('.cat-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentCat = btn.dataset.cat;
-          showAllDishes = false;
-          document.querySelectorAll('.cat-tab').forEach(b => {
-            const active = b.dataset.cat === currentCat;
-            b.className = active
-              ? 'cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#C43A2E] text-white border border-[#C43A2E] transition'
-              : 'cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F8F3E8] text-[#6E5C52] border border-[#D4A853]/40 transition';
-          });
-          renderDishes();
-        });
-      });
-
-      // 展开/收起佳肴
       document.getElementById('toggle-dishes-btn').addEventListener('click', () => {
         showAllDishes = !showAllDishes;
         renderDishes();
       });
 
-      // 展开/收起评语
       document.getElementById('toggle-reviews-btn').addEventListener('click', () => {
         showAllReviews = !showAllReviews;
         renderReviews();
@@ -642,63 +755,132 @@
         showToast('评语已落笔发布');
       });
 
+      // 仿 APP 底部固定栏交互（收藏 / 打卡 / 分享 / 回顶）
+      const btnFav = document.getElementById('btn-fav');
+      const favIcon = document.getElementById('fav-icon');
+      const favText = document.getElementById('fav-text');
+      let isFav = localStorage.getItem('hongwei_fav') === '1';
+
+      function syncFavUI() {
+        if (isFav) {
+          btnFav.classList.add('text-[#C43A2E]');
+          btnFav.classList.remove('text-[#6E5C52]');
+          favIcon.setAttribute('fill', '#C43A2E');
+          favText.textContent = '已收藏';
+        } else {
+          btnFav.classList.remove('text-[#C43A2E]');
+          btnFav.classList.add('text-[#6E5C52]');
+          favIcon.setAttribute('fill', 'none');
+          favText.textContent = '收藏';
+        }
+      }
+      if (btnFav && favIcon && favText) {
+        syncFavUI();
+        btnFav.addEventListener('click', () => {
+          isFav = !isFav;
+          localStorage.setItem('hongwei_fav', isFav ? '1' : '0');
+          syncFavUI();
+          showToast(isFav ? '已收藏「缘缘庄」' : '已取消收藏');
+        });
+      }
+
+      const checkinText = document.getElementById('checkin-text');
+      const btnCheckin = document.getElementById('btn-checkin');
+      let checkinCount = Number(localStorage.getItem('hongwei_checkin') || 0);
+      if (checkinCount > 0 && checkinText) checkinText.textContent = `打卡(${checkinCount})`;
+      if (btnCheckin) {
+        btnCheckin.addEventListener('click', () => {
+          checkinCount += 1;
+          localStorage.setItem('hongwei_checkin', String(checkinCount));
+          if (checkinText) checkinText.textContent = `打卡(${checkinCount})`;
+          showToast(`缘缘庄打卡成功！累计第 ${checkinCount} 次`);
+        });
+      }
+
+      const btnShare = document.getElementById('btn-share');
+      if (btnShare) {
+        btnShare.addEventListener('click', () => {
+          const shareMsg = '【宏味指南 · 武陵食录】强烈推荐「缘缘庄」，57 道佳肴与饮品等你来品！';
+          const ta = document.createElement('textarea');
+          ta.value = shareMsg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('分享文案已复制，快去发给好友吧');
+        });
+      }
+
+      const btnTop = document.getElementById('btn-top');
+      if (btnTop) {
+        btnTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
       // 关闭弹窗
       const modal = document.getElementById('dish-modal');
-      document.getElementById('close-modal-btn').addEventListener('click', () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      });
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener('click', () => {
           modal.classList.add('hidden');
           modal.classList.remove('flex');
-        }
-      });
+        });
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      }
 
-      // Shift + D 微调模式
+      // Shift + D 单道菜品可视化微调模式
       const debugBar = document.getElementById('debug-bar');
       const debugInfo = document.getElementById('debug-info');
       const debugCopyBtn = document.getElementById('debug-copy-btn');
 
       document.addEventListener('keydown', (e) => {
-        if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        if (e.shiftKey && e.key.toLowerCase() === 'd') {
           debugMode = !debugMode;
-          document.body.classList.toggle('debug-active', debugMode);
           debugBar.classList.toggle('hidden', !debugMode);
           debugBar.classList.toggle('flex', debugMode);
-          showToast(debugMode ? '已开启微调模式，请点击菜品' : '已退出微调模式');
+          showToast(debugMode ? '已开启微调模式，点击菜品并用方向键调整' : '已退出微调模式');
           renderDishes();
           return;
         }
-
         if (!debugMode || !selectedDishId) return;
-        const dish = DISHES.find(d => d.id === selectedDishId);
-        if (!dish) return;
-
+        const d = DISHES.find(x => x.id === selectedDishId);
+        if (!d || !d.pos) return;
         const step = e.shiftKey ? 0.5 : 0.05;
-        let [x, y] = dish.pos.split(' ').map(s => parseFloat(s));
-        if (e.key === 'ArrowLeft') x -= step;
-        else if (e.key === 'ArrowRight') x += step;
-        else if (e.key === 'ArrowUp') y -= step;
-        else if (e.key === 'ArrowDown') y += step;
-        else return;
-
-        e.preventDefault();
-        dish.pos = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
-        debugInfo.textContent = `${dish.name}: '${dish.pos}'`;
-        renderDishes();
+        let [x, y] = d.pos.split(' ').map(s => parseFloat(s));
+        let changed = true;
+        if (e.key === 'ArrowLeft') x += step;
+        else if (e.key === 'ArrowRight') x -= step;
+        else if (e.key === 'ArrowUp') y += step;
+        else if (e.key === 'ArrowDown') y -= step;
+        else changed = false;
+        if (changed) {
+          e.preventDefault();
+          d.pos = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+          debugInfo.textContent = `${d.name}: '${d.pos}'`;
+          renderDishes();
+        }
       });
 
-      debugCopyBtn.addEventListener('click', () => {
-        const text = debugInfo.textContent;
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('已复制坐标：' + text);
-      });
+      if (debugCopyBtn) {
+        debugCopyBtn.addEventListener('click', () => {
+          const text = debugInfo.textContent;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已复制坐标：' + text);
+        });
+      }
     });
   </script>
 </body>
