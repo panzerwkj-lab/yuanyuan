@@ -953,6 +953,14 @@
         });
       }
 
+      const toggleDishesBtn = document.getElementById('toggle-dishes-btn');
+      if (toggleDishesBtn) {
+        toggleDishesBtn.addEventListener('click', () => {
+          showAllDishes = !showAllDishes;
+          renderDishes();
+        });
+      }
+
       const toggleReviewsBtn = document.getElementById('toggle-reviews-btn');
       if (toggleReviewsBtn) {
         toggleReviewsBtn.addEventListener('click', () => {
