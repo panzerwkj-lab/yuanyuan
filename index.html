@@ -190,11 +190,41 @@
     .animate-mountain {
       animation: mountainFloat 10s ease-in-out infinite;
     }
+
+    /* 水墨飞鸟掠过与振翅动画 */
+    @keyframes birdFlyLeft {
+      0% { transform: translate(-24px, 6px) scale(0.9); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.72; }
+      100% { transform: translate(190px, -18px) scale(1.05); opacity: 0; }
+    }
+    @keyframes birdFlyRight {
+      0% { transform: translate(24px, 8px) scale(-0.9, 0.9); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.72; }
+      100% { transform: translate(-190px, -14px) scale(-1.05, 1.05); opacity: 0; }
+    }
+    @keyframes wingFlap {
+      0%, 100% { d: path("M0,6 Q6,0 12,5 Q18,0 24,6"); }
+      50% { d: path("M0,3 Q6,7 12,5 Q18,7 24,3"); }
+    }
+    .animate-bird-l {
+      animation: birdFlyLeft 18s linear infinite;
+    }
+    .animate-bird-l-delay {
+      animation: birdFlyLeft 22s linear 7s infinite;
+    }
+    .animate-bird-r {
+      animation: birdFlyRight 19s linear 3s infinite;
+    }
+    .animate-bird-r-delay {
+      animation: birdFlyRight 24s linear 10s infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased">
   <!-- 电脑版宽屏左右两侧国风装饰边栏（仅 xl 及以上屏幕显示，不遮挡操作） -->
-  <aside aria-hidden="true" class="hidden xl:flex fixed inset-y-0 left-0 w-28 2xl:w-44 pointer-events-none z-10 flex-col items-center justify-center gap-6 py-24 select-none opacity-90 overflow-hidden">
+  <aside aria-hidden="true" class="hidden xl:flex fixed inset-y-0 left-0 w-40 2xl:w-60 pointer-events-none z-10 flex-col items-center justify-center gap-6 py-24 select-none opacity-95 overflow-hidden">
     <!-- 顶部回纹菱格 SVG -->
     <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-80 relative z-10">
       <path d="M22 2 L42 22 L22 42 L2 22 Z" stroke="#B8862D" stroke-width="1.2"/>
@@ -225,44 +255,52 @@
       <circle cx="28" cy="6" r="2" fill="#D4A853"/>
     </svg>
 
-    <!-- 左侧动态水墨山水画背景 -->
-    <div class="absolute inset-x-0 bottom-0 h-80 pointer-events-none z-0 opacity-75">
-      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+    <!-- 左侧动态水墨山水画背景 + 飞鸟剪影 -->
+    <div class="absolute inset-x-0 bottom-0 h-[440px] pointer-events-none z-0 opacity-85">
+      <svg viewBox="0 0 240 440" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
         <defs>
           <linearGradient id="mtn-far-l" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8E1F1A" stop-opacity="0.18"/>
+            <stop offset="0%" stop-color="#8E1F1A" stop-opacity="0.22"/>
             <stop offset="100%" stop-color="#D4A853" stop-opacity="0.02"/>
           </linearGradient>
           <linearGradient id="mtn-mid-l" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#6B442A" stop-opacity="0.24"/>
-            <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="#6B442A" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.03"/>
           </linearGradient>
           <linearGradient id="mtn-near-l" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3E2A22" stop-opacity="0.30"/>
+            <stop offset="0%" stop-color="#3E2A22" stop-opacity="0.34"/>
             <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.04"/>
           </linearGradient>
         </defs>
-        <!-- 远山（缓慢浮动） -->
-        <path class="animate-mountain" d="M-20 320 L-20 155 Q15 95 52 138 T122 108 T200 175 L200 320 Z" fill="url(#mtn-far-l)"/>
+        <!-- 水墨飞鸟剪影群 -->
+        <g class="animate-bird-l" stroke="#4A332A" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M18 118 Q25 111 32 117 Q39 111 46 118"/>
+          <path d="M40 105 Q45 100 50 104 Q55 100 60 105" stroke-width="1.3" opacity="0.8"/>
+        </g>
+        <g class="animate-bird-l-delay" stroke="#6B442A" stroke-width="1.3" stroke-linecap="round" fill="none">
+          <path d="M10 158 Q16 153 22 157 Q28 153 34 158"/>
+        </g>
+        <!-- 远山（缓慢浮动，向中间延展） -->
+        <path class="animate-mountain" d="M-20 440 L-20 195 Q25 120 75 170 T165 135 T260 225 L260 440 Z" fill="url(#mtn-far-l)"/>
         <!-- 中层云雾（横向飘动） -->
         <g class="animate-mist">
-          <ellipse cx="68" cy="185" rx="68" ry="12" fill="#FFFBF2" fill-opacity="0.65"/>
-          <ellipse cx="122" cy="196" rx="52" ry="9" fill="#FFFBF2" fill-opacity="0.5"/>
+          <ellipse cx="95" cy="245" rx="95" ry="15" fill="#FFFBF2" fill-opacity="0.7"/>
+          <ellipse cx="165" cy="260" rx="70" ry="11" fill="#FFFBF2" fill-opacity="0.55"/>
         </g>
         <!-- 中峰 -->
-        <path d="M-20 320 L-20 212 Q28 158 76 198 T156 172 L200 220 L200 320 Z" fill="url(#mtn-mid-l)"/>
+        <path d="M-20 440 L-20 270 Q42 200 108 252 T218 220 L260 285 L260 440 Z" fill="url(#mtn-mid-l)"/>
         <!-- 近雾（反向飘动） -->
         <g class="animate-mist-reverse">
-          <ellipse cx="95" cy="252" rx="78" ry="13" fill="#FFFBF2" fill-opacity="0.72"/>
-          <ellipse cx="32" cy="264" rx="46" ry="8" fill="#FFFBF2" fill-opacity="0.55"/>
+          <ellipse cx="128" cy="332" rx="108" ry="16" fill="#FFFBF2" fill-opacity="0.75"/>
+          <ellipse cx="42" cy="348" rx="64" ry="10" fill="#FFFBF2" fill-opacity="0.58"/>
         </g>
-        <!-- 近景山脚与水波纹 -->
-        <path d="M-20 320 L-20 272 Q42 235 98 272 T200 258 L200 320 Z" fill="url(#mtn-near-l)"/>
+        <!-- 近景山脚 -->
+        <path d="M-20 440 L-20 365 Q58 315 135 368 T260 348 L260 440 Z" fill="url(#mtn-near-l)"/>
       </svg>
     </div>
   </aside>
 
-  <aside aria-hidden="true" class="hidden xl:flex fixed inset-y-0 right-0 w-28 2xl:w-44 pointer-events-none z-10 flex-col items-center justify-center gap-6 py-24 select-none opacity-90 overflow-hidden">
+  <aside aria-hidden="true" class="hidden xl:flex fixed inset-y-0 right-0 w-40 2xl:w-60 pointer-events-none z-10 flex-col items-center justify-center gap-6 py-24 select-none opacity-95 overflow-hidden">
     <!-- 顶部回纹菱格 SVG -->
     <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-80 relative z-10">
       <path d="M22 2 L42 22 L22 42 L2 22 Z" stroke="#B8862D" stroke-width="1.2"/>
@@ -293,39 +331,47 @@
       <circle cx="28" cy="6" r="2" fill="#D4A853"/>
     </svg>
 
-    <!-- 右侧动态水墨山水画背景（镜像呼应） -->
-    <div class="absolute inset-x-0 bottom-0 h-80 pointer-events-none z-0 opacity-75">
-      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+    <!-- 右侧动态水墨山水画背景 + 飞鸟剪影（镜像呼应） -->
+    <div class="absolute inset-x-0 bottom-0 h-[440px] pointer-events-none z-0 opacity-85">
+      <svg viewBox="0 0 240 440" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
         <defs>
           <linearGradient id="mtn-far-r" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8E1F1A" stop-opacity="0.18"/>
+            <stop offset="0%" stop-color="#8E1F1A" stop-opacity="0.22"/>
             <stop offset="100%" stop-color="#D4A853" stop-opacity="0.02"/>
           </linearGradient>
           <linearGradient id="mtn-mid-r" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#6B442A" stop-opacity="0.24"/>
-            <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="#6B442A" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.03"/>
           </linearGradient>
           <linearGradient id="mtn-near-r" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3E2A22" stop-opacity="0.30"/>
+            <stop offset="0%" stop-color="#3E2A22" stop-opacity="0.34"/>
             <stop offset="100%" stop-color="#F3E5CE" stop-opacity="0.04"/>
           </linearGradient>
         </defs>
-        <!-- 远山（镜像 + 缓慢浮动） -->
-        <path class="animate-mountain" d="M200 320 L200 150 Q162 90 124 134 T56 104 T-20 170 L-20 320 Z" fill="url(#mtn-far-r)"/>
+        <!-- 水墨飞鸟剪影群 -->
+        <g class="animate-bird-r" stroke="#4A332A" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M180 128 Q187 121 194 127 Q201 121 208 128"/>
+          <path d="M202 114 Q207 109 212 113 Q217 109 222 114" stroke-width="1.3" opacity="0.8"/>
+        </g>
+        <g class="animate-bird-r-delay" stroke="#6B442A" stroke-width="1.3" stroke-linecap="round" fill="none">
+          <path d="M196 170 Q202 165 208 169 Q214 165 220 170"/>
+        </g>
+        <!-- 远山（镜像 + 缓慢浮动，向中间延展） -->
+        <path class="animate-mountain" d="M260 440 L260 190 Q210 115 162 165 T72 130 T-20 218 L-20 440 Z" fill="url(#mtn-far-r)"/>
         <!-- 中层云雾（反向飘动） -->
         <g class="animate-mist-reverse">
-          <ellipse cx="112" cy="182" rx="68" ry="12" fill="#FFFBF2" fill-opacity="0.65"/>
-          <ellipse cx="58" cy="194" rx="52" ry="9" fill="#FFFBF2" fill-opacity="0.5"/>
+          <ellipse cx="145" cy="242" rx="95" ry="15" fill="#FFFBF2" fill-opacity="0.7"/>
+          <ellipse cx="75" cy="258" rx="70" ry="11" fill="#FFFBF2" fill-opacity="0.55"/>
         </g>
         <!-- 中峰 -->
-        <path d="M200 320 L200 210 Q152 155 104 195 T24 170 L-20 218 L-20 320 Z" fill="url(#mtn-mid-r)"/>
+        <path d="M260 440 L260 268 Q195 198 130 248 T22 215 L-20 282 L-20 440 Z" fill="url(#mtn-mid-r)"/>
         <!-- 近雾（横向飘动） -->
         <g class="animate-mist">
-          <ellipse cx="86" cy="250" rx="78" ry="13" fill="#FFFBF2" fill-opacity="0.72"/>
-          <ellipse cx="148" cy="262" rx="46" ry="8" fill="#FFFBF2" fill-opacity="0.55"/>
+          <ellipse cx="112" cy="330" rx="108" ry="16" fill="#FFFBF2" fill-opacity="0.75"/>
+          <ellipse cx="198" cy="346" rx="64" ry="10" fill="#FFFBF2" fill-opacity="0.58"/>
         </g>
         <!-- 近景山脚 -->
-        <path d="M200 320 L200 268 Q138 232 82 270 T-20 256 L-20 320 Z" fill="url(#mtn-near-r)"/>
+        <path d="M260 440 L260 362 Q182 312 105 365 T-20 345 L-20 440 Z" fill="url(#mtn-near-r)"/>
       </svg>
     </div>
   </aside>
