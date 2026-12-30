@@ -342,6 +342,9 @@
           将「缘缘庄 · 武陵食录」分享给好友，共赏五十七道烟火珍馐。
         </p>
 
+        <!-- 自动识别微信/QQ/QQ空间内置浏览器提示 -->
+        <div id="share-env-tip" class="hidden px-3 py-2 rounded-xl bg-[#8E1F1A]/8 border border-[#D4A853]/60 text-[11px] text-[#8E1F1A] leading-relaxed"></div>
+
         <!-- 我的最爱菜品选择 -->
         <div>
           <label for="share-fav-dish" class="block text-[11px] font-serif-sc text-[#6E4B2A] mb-1">选择「我的最爱」（附带专属推荐语）：</label>
@@ -835,6 +838,40 @@
       const shareCopyBtn = document.getElementById('share-copy-btn');
       const shareNativeBtn = document.getElementById('share-native-btn');
       const shareFavSelect = document.getElementById('share-fav-dish');
+      const shareEnvTip = document.getElementById('share-env-tip');
+
+      // 识别当前是否处于 微信 / QQ / QQ空间 内置浏览器
+      const ua = navigator.userAgent || '';
+      const isWeChat = /MicroMessenger/i.test(ua);
+      const isQZone = /Qzone/i.test(ua);
+      const isQQ = !isWeChat && /\bQQ\//i.test(ua);
+
+      const updateShareEnvUI = () => {
+        if (!shareModal || !shareEnvTip) return;
+        shareModal.querySelectorAll('.share-platform-btn').forEach(b => {
+          b.classList.remove('ring-2', 'ring-[#8E1F1A]', 'bg-[#FFF3E0]');
+        });
+        let tip = '';
+        let highlight = '';
+        if (isWeChat) {
+          tip = '检测到你在 微信 内打开：已为你自动复制文案，点击下方「微信」或右上角「···」即可直接发送给好友。';
+          highlight = 'wechat';
+        } else if (isQZone) {
+          tip = '检测到你在 QQ空间 内打开：可直接点击下方「QQ空间」或右上角「···」分享到空间。';
+          highlight = 'qzone';
+        } else if (isQQ) {
+          tip = '检测到你在 QQ 内打开：可直接点击下方「QQ」或右上角「···」发送给好友。';
+          highlight = 'qq';
+        }
+        if (tip) {
+          shareEnvTip.textContent = tip;
+          shareEnvTip.classList.remove('hidden');
+          const targetBtn = shareModal.querySelector(`.share-platform-btn[data-share-platform="${highlight}"]`);
+          if (targetBtn) targetBtn.classList.add('ring-2', 'ring-[#8E1F1A]', 'bg-[#FFF3E0]');
+        } else {
+          shareEnvTip.classList.add('hidden');
+        }
+      };
 
       // 自动填充「我的最爱」菜品下拉框（读取当前 DISHES 全部菜品）
       if (shareFavSelect && Array.isArray(DISHES)) {
@@ -878,6 +915,7 @@
 
       if (btnShare && shareModal) {
         btnShare.addEventListener('click', () => {
+          updateShareEnvUI();
           shareModal.classList.remove('hidden');
           shareModal.classList.add('flex');
         });
@@ -898,13 +936,17 @@
             const encodedText = encodeURIComponent(d.text);
 
             if (p === 'qq') {
-              copyShareText('已复制分享文案，正在打开 QQ 分享');
-              window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+              copyShareText(isQQ ? '已复制推荐语，请点右上角「···」发送给 QQ 好友' : '已复制分享文案，正在打开 QQ 分享');
+              if (!isQQ) {
+                window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+              }
             } else if (p === 'qzone') {
-              copyShareText('已复制分享文案，正在打开 QQ空间 分享');
-              window.open(`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+              copyShareText(isQZone ? '已复制推荐语，请点右上角「···」分享至 QQ空间' : '已复制分享文案，正在打开 QQ空间 分享');
+              if (!isQZone) {
+                window.open(`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+              }
             } else if (p === 'wechat') {
-              copyShareText('已复制文案与链接，请打开微信粘贴分享给好友');
+              copyShareText(isWeChat ? '已复制推荐语，请点右上角「···」发送给微信好友' : '已复制文案与链接，请打开微信粘贴分享给好友');
             } else if (p === 'xhs') {
               copyShareText('已复制文案与链接，请打开小红书粘贴发布或私信好友');
             }
