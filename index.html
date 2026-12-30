@@ -33,34 +33,6 @@
 
     /* 国风红金回纹饰带 */
     .guofeng-border-strip {
-      height: 6px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #6E1410 0px,
-          #6E1410 14px,
-          #E8C16D 14px,
-          #E8C16D 18px,
-          #C43A2E 18px,
-          #C43A2E 28px,
-          #E8C16D 28px,
-          #E8C16D 32px
-        );
-      box-shadow: 0 1px 4px rgba(110, 20, 16, 0.35);
-    }
-
-    /* 古典金色角花卡片 */
-    .guofeng-card {
-      position: relative;
-      background: linear-gradient(135deg, #FFFBF2 0%, #F8EBD4 100%);
-      box-shadow: 0 10px 28px rgba(142, 31, 26, 0.14), inset 0 0 0 1px rgba(212, 168, 83, 0.45);
-    }
-    .font-serif-sc {
-      font-family: "Noto Serif SC", serif;
-    }
-
-    /* 国风红金回纹饰带 */
-    .guofeng-border-strip {
       height: 5px;
       background:
         repeating-linear-gradient(
@@ -80,7 +52,8 @@
     /* 古典金色角花卡片 */
     .guofeng-card {
       position: relative;
-      box-shadow: 0 6px 24px rgba(142, 31, 26, 0.06);
+      background: linear-gradient(135deg, #FFFBF2 0%, #F8EBD4 100%);
+      box-shadow: 0 10px 28px rgba(142, 31, 26, 0.14), inset 0 0 0 1px rgba(212, 168, 83, 0.45);
     }
     .guofeng-card::before,
     .guofeng-card::after {
@@ -124,9 +97,6 @@
     .guofeng-divider {
       height: 2px;
       background: linear-gradient(90deg, #8E1F1A 0%, #D4A853 45%, rgba(212, 168, 83, 0) 100%);
-    }
-    .font-serif-sc {
-      font-family: "Noto Serif SC", serif;
     }
 
     /* 菜品雪碧图：前三张 3x5 网格（放大至 2400% 1250%） */
@@ -193,7 +163,7 @@
       <h1 class="font-serif-sc text-2xl font-bold text-[#2B211B] tracking-widest">宏味指南 · 武陵食录</h1>
       <p class="mt-2 text-xs text-[#6E5C52] leading-relaxed">一卷烟火气，半盏武陵茶。<br/>展卷入庄，共品缘缘庄五十七味。</p>
       <button id="enter-btn" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-[#8E1F1A] to-[#C43A2E] text-[#F8F3E8] font-serif-sc font-bold tracking-widest border border-[#D4A853]/80 shadow-lg active:scale-95 transition">
-        展卷入庄 · 开启音律
+        展卷入庄
       </button>
     </div>
   </div>
@@ -226,7 +196,7 @@
           onerror="this.src='https://placehold.co/800x500/8E1F1A/F8F3E8?text=%E7%BC%98%E7%BC%98%E5%BA%84'"
         />
         <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#2B1612]/80 text-[#F8F3E8] text-[11px] backdrop-blur-sm border border-[#D4A853]/70">
-          单一门店 · 神秘画卷
+          神秘画卷
         </div>
       </div>
       <div class="md:col-span-6 p-5 sm:p-6 space-y-4">
@@ -371,6 +341,14 @@
         <p class="text-[11px] text-[#6E5C52] leading-relaxed">
           将「缘缘庄 · 武陵食录」分享给好友，共赏五十七道烟火珍馐。
         </p>
+
+        <!-- 我的最爱菜品选择 -->
+        <div>
+          <label for="share-fav-dish" class="block text-[11px] font-serif-sc text-[#6E4B2A] mb-1">选择「我的最爱」（附带专属推荐语）：</label>
+          <select id="share-fav-dish" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F0] border border-[#D4A853]/70 text-xs text-[#4A2C1A] focus:outline-none focus:ring-2 focus:ring-[#8E1F1A]/30">
+            <option value="">暂不指定（使用默认分享语）</option>
+          </select>
+        </div>
 
         <!-- 四个优先分享平台按键 -->
         <div class="grid grid-cols-4 gap-2.5 pt-1">
@@ -737,7 +715,7 @@
       toggleBtn.textContent = showAllReviews ? '收起部分评语' : `展开全部评语（共 ${REVIEWS.length} 条）`;
     }
 
-    // ===== 3. 音频系统（无五音阶兜底） =====
+    // ===== 3. 音频系统（无淡入淡出，直接原音量播放） =====
     function initAudioSystem() {
       const audio = document.getElementById('bgm-audio');
       const welcome = document.getElementById('welcome-overlay');
@@ -756,14 +734,8 @@
       function fadeInPlay() {
         welcome.classList.add('hidden');
         welcome.classList.remove('flex');
-        audio.volume = 0;
+        audio.volume = 1;
         audio.play().then(() => {
-          let v = 0;
-          const timer = setInterval(() => {
-            v = Math.min(1, v + 0.125);
-            audio.volume = v;
-            if (v >= 1) clearInterval(timer);
-          }, 100);
           syncMusicUI();
         }).catch(() => {
           syncMusicUI();
@@ -862,12 +834,29 @@
       const closeShareModalBtn = document.getElementById('close-share-modal-btn');
       const shareCopyBtn = document.getElementById('share-copy-btn');
       const shareNativeBtn = document.getElementById('share-native-btn');
+      const shareFavSelect = document.getElementById('share-fav-dish');
 
-      const getShareData = () => ({
-        title: '宏味指南 · 武陵食录 · 缘缘庄',
-        text: '【宏味指南 · 武陵食录】强烈推荐「缘缘庄」，57 道佳肴与饮品等你来品！',
-        url: window.location.href
-      });
+      // 自动填充「我的最爱」菜品下拉框（读取当前 DISHES 全部菜品）
+      if (shareFavSelect && Array.isArray(DISHES)) {
+        DISHES.forEach((d) => {
+          const opt = document.createElement('option');
+          opt.value = d.name;
+          opt.textContent = `${d.name}（${d.category}）`;
+          shareFavSelect.appendChild(opt);
+        });
+      }
+
+      const getShareData = () => {
+        const fav = shareFavSelect ? shareFavSelect.value.trim() : '';
+        const text = fav
+          ? `【宏味指南 · 缘缘庄】在缘缘庄，我最爱的是「${fav}」，你也来尝尝吧！`
+          : '【宏味指南 · 武陵食录】强烈推荐「缘缘庄」，57 道佳肴与饮品等你来品！';
+        return {
+          title: '宏味指南 · 武陵食录 · 缘缘庄',
+          text,
+          url: window.location.href
+        };
+      };
 
       const copyShareText = (tip) => {
         const d = getShareData();
