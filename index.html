@@ -1193,12 +1193,18 @@
         const imgDownloadLink = document.getElementById('review-img-download-link');
         const fileName = `缘缘庄食评_${review.user}.png`;
 
+        // 先关闭分享弹窗，避免遮挡
+        closeShareModal();
+
         if (imgPreview && imgModal && imgDownloadLink) {
           imgPreview.src = dataUrl;
+          imgPreview.style.webkitTouchCallout = 'default';
+          imgPreview.style.webkitUserSelect = 'auto';
           imgDownloadLink.href = dataUrl;
           imgDownloadLink.download = fileName;
           imgModal.classList.remove('hidden');
           imgModal.classList.add('flex');
+          imgModal.style.zIndex = '999';
         }
 
         // 电脑端同时尝试自动触发下载
@@ -1209,7 +1215,7 @@
           link.click();
           showToast('评论图片已生成并开始下载');
         } else {
-          showToast('长按图片即可保存到手机相册');
+          showToast('长按上方图片即可保存到相册');
         }
       };
 
@@ -1334,8 +1340,14 @@
       }
       if (shareReviewImgBtn) {
         shareReviewImgBtn.addEventListener('click', () => {
-          if (lastPostedReview) {
+          try {
+            if (!lastPostedReview) {
+              showToast('请先发布一条评论再生成图片');
+              return;
+            }
             generateAndDownloadReviewImage(lastPostedReview);
+          } catch (err) {
+            showToast('生成图片失败：' + (err && err.message ? err.message : err));
           }
         });
       }
