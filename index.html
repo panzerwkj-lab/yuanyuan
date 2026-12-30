@@ -931,6 +931,22 @@
         renderDishes();
       });
 
+      const dishModal = document.getElementById('dish-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const closeDishModal = () => {
+        if (!dishModal) return;
+        dishModal.classList.add('hidden');
+        dishModal.classList.remove('flex');
+      };
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeDishModal);
+      }
+      if (dishModal) {
+        dishModal.addEventListener('click', (e) => {
+          if (e.target === dishModal) closeDishModal();
+        });
+      }
+
       document.getElementById('toggle-reviews-btn').addEventListener('click', () => {
         showAllReviews = !showAllReviews;
         renderReviews();
