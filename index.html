@@ -297,9 +297,9 @@
               <span>老饕精选已置顶 · 以下排序仅作用于普通食客留评</span>
             </div>
             <div id="review-sort-tabs" class="flex items-center gap-1.5">
-              <button data-sort="time" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#8E1F1A] text-[#F8F3E8] shadow-sm transition">按时间</button>
+              <button data-sort="time" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition">按时间</button>
               <button data-sort="score" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition">按评分</button>
-              <button data-sort="likes" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition">按点赞</button>
+              <button data-sort="likes" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#8E1F1A] text-[#F8F3E8] shadow-sm transition">按点赞</button>
             </div>
           </div>
           <div id="reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -686,7 +686,7 @@
     let showAllDishes = false;
     let showAllReviews = false;
     let selectedRate = 5;
-    let currentReviewSort = 'time'; // time | score | likes
+    let currentReviewSort = 'likes'; // time | score | likes
     let lastPostedReview = null; // 记录最新发布的评论，用于生成分享图片
 
     // 微调模式状态
