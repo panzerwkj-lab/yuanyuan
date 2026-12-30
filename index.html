@@ -1015,10 +1015,81 @@
       const generateAndDownloadReviewImage = (review) => {
         const canvas = document.createElement('canvas');
         const W = 720;
-        const H = 520;
+        const H = 600;
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
+
+        // 辅助函数：按参考图绘制「橘红圆角方底 + 白色平头五瓣星 + 正中锐利正五角星镂空」
+        const drawCustomStar = (x, y, size, active) => {
+          const bg = active ? '#FF4D00' : '#DDD5C7';
+          const scale = size / 24;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(scale, scale);
+
+          // 1. 圆角方底
+          const r = 5;
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(24 - r, 0);
+          ctx.quadraticCurveTo(24, 0, 24, r);
+          ctx.lineTo(24, 24 - r);
+          ctx.quadraticCurveTo(24, 24, 24 - r, 24);
+          ctx.lineTo(r, 24);
+          ctx.quadraticCurveTo(0, 24, 0, 24 - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fillStyle = bg;
+          ctx.fill();
+
+          // 2. 白色平头五瓣星（5 个矩形旋转 72°）
+          ctx.save();
+          ctx.translate(12, 12.6);
+          ctx.fillStyle = '#FFFFFF';
+          for (let i = 0; i < 5; i++) {
+            ctx.fillRect(-2.4, -9.2, 4.8, 9.4);
+            ctx.rotate((72 * Math.PI) / 180);
+          }
+          ctx.restore();
+
+          // 3. 正中锐利正五角星镂空
+          const pts = [
+            [12, 8.4], [13.06, 11.14], [15.99, 11.3], [13.71, 13.16], [14.47, 16.0],
+            [12, 14.4], [9.53, 16.0], [10.29, 13.16], [8.01, 11.3], [10.94, 11.14]
+          ];
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = bg;
+          ctx.fill();
+
+          ctx.restore();
+        };
+
+        // 辅助函数：文本自动换行
+        const drawWrappedText = (text, x, startY, maxWidth, lineHeight, maxY) => {
+          let line = '';
+          let y = startY;
+          for (const ch of text) {
+            const testLine = line + ch;
+            if (ctx.measureText(testLine).width > maxWidth) {
+              ctx.fillText(line, x, y);
+              line = ch;
+              y += lineHeight;
+              if (maxY && y > maxY) {
+                line += '…';
+                break;
+              }
+            } else {
+              line = testLine;
+            }
+          }
+          ctx.fillText(line, x, y);
+          return y;
+        };
 
         // 背景渐变（暖杏宣纸）
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -1051,7 +1122,7 @@
         ctx.lineTo(W - 58, 108);
         ctx.stroke();
 
-        // ID、签名与星级
+        // ID、签名与自定义五瓣星评分
         ctx.fillStyle = '#2B211B';
         ctx.font = 'bold 24px "Inter", sans-serif';
         ctx.fillText(review.user, 58, 154);
@@ -1060,38 +1131,34 @@
         ctx.font = 'italic 16px "Inter", sans-serif';
         ctx.fillText(review.sig, 58, 182);
 
-        const stars = '★'.repeat(review.score) + '☆'.repeat(5 - review.score);
-        ctx.fillStyle = '#FF4D00';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText(stars, W - 188, 156);
+        const starSize = 24;
+        const starGap = 6;
+        const starsStartX = W - 58 - (starSize * 5 + starGap * 4);
+        for (let i = 0; i < 5; i++) {
+          drawCustomStar(starsStartX + i * (starSize + starGap), 136, starSize, i < review.score);
+        }
 
         // 评论正文自动换行
         ctx.fillStyle = '#3A2E27';
         ctx.font = '22px "Noto Serif SC", serif';
-        const maxWidth = W - 116;
-        const lineHeight = 36;
-        let line = '';
-        let y = 240;
-        for (const ch of review.text) {
-          const testLine = line + ch;
-          if (ctx.measureText(testLine).width > maxWidth) {
-            ctx.fillText(line, 58, y);
-            line = ch;
-            y += lineHeight;
-            if (y > 410) {
-              line += '…';
-              break;
-            }
-          } else {
-            line = testLine;
-          }
-        }
-        ctx.fillText(line, 58, y);
+        drawWrappedText(review.text, 58, 240, W - 116, 36, 390);
+
+        // 分享文案区块（默认文案或「我的最爱」推荐文案）
+        const shareData = getShareData();
+        ctx.fillStyle = 'rgba(142, 31, 26, 0.06)';
+        ctx.fillRect(58, 432, W - 116, 82);
+        ctx.strokeStyle = 'rgba(212, 168, 83, 0.75)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(58, 432, W - 116, 82);
+
+        ctx.fillStyle = '#8E1F1A';
+        ctx.font = '17px "Noto Serif SC", serif';
+        drawWrappedText(shareData.text, 74, 464, W - 148, 26, 498);
 
         // 底部落款
         ctx.fillStyle = '#8E7D72';
         ctx.font = '15px "Inter", sans-serif';
-        ctx.fillText(`留评时间：${review.time}  ·  武陵城神秘画卷`, 58, H - 56);
+        ctx.fillText(`留评时间：${review.time}  ·  武陵城神秘画卷`, 58, H - 48);
 
         const link = document.createElement('a');
         link.download = `缘缘庄食评_${review.user}.png`;
@@ -1147,6 +1214,58 @@
           }
           shareModal.classList.remove('hidden');
           shareModal.classList.add('flex');
+        });
+      }
+      if (closeShareModalBtn) {
+        closeShareModalBtn.addEventListener('click', closeShareModal);
+      }
+      if (shareModal) {
+        shareModal.addEventListener('click', (e) => {
+          if (e.target === shareModal) closeShareModal();
+        });
+        shareModal.querySelectorAll('.share-platform-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.sharePlatform;
+            const d = getShareData();
+            const encodedUrl = encodeURIComponent(d.url);
+            const encodedTitle = encodeURIComponent(d.title);
+            const encodedText = encodeURIComponent(d.text);
+
+            if (p === 'qq') {
+              copyShareText('已复制分享文案，正在打开 QQ 分享');
+              window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+            } else if (p === 'qzone') {
+              copyShareText('已复制分享文案，正在打开 QQ空间 分享');
+              window.open(`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
+            } else if (p === 'wechat') {
+              copyShareText('已复制文案与链接，请打开微信粘贴分享给好友');
+            } else if (p === 'xhs') {
+              copyShareText('已复制文案与链接，请打开小红书粘贴发布或私信好友');
+            }
+            closeShareModal();
+          });
+        });
+      }
+      if (shareCopyBtn) {
+        shareCopyBtn.addEventListener('click', () => {
+          copyShareText('分享文案与链接已复制');
+          closeShareModal();
+        });
+      }
+      if (shareNativeBtn) {
+        shareNativeBtn.addEventListener('click', async () => {
+          const shareData = getShareData();
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              closeShareModal();
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          copyShareText('当前浏览器暂不支持系统分享，已为你复制文案与链接');
+          closeShareModal();
         });
       }
       if (shareReviewImgBtn) {
