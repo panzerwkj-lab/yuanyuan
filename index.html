@@ -268,6 +268,16 @@
             <span class="text-xs font-medium text-[#4A3C34]">点星评分</span>
             <div id="rate-picker" class="flex items-center gap-1 cursor-pointer"></div>
           </div>
+          <div class="space-y-1">
+            <input
+              id="review-user-input"
+              type="text"
+              maxlength="20"
+              placeholder="输入你的 ID（不填则默认为终末地的管理员）"
+              class="w-full rounded-2xl border border-[#D4A853]/50 bg-[#F8F3E8]/60 px-3 py-2 text-xs focus:outline-none focus:border-[#8E1F1A]"
+            />
+            <p class="text-[10px] text-[#8E7D72] pl-1">不填则默认为「终末地的管理员」，签名固定不变</p>
+          </div>
           <textarea
             id="review-input"
             rows="3"
@@ -928,15 +938,17 @@
 
       // 发布评论
       document.getElementById('submit-review-btn').addEventListener('click', () => {
+        const userInput = document.getElementById('review-user-input');
         const input = document.getElementById('review-input');
         const text = input.value.trim();
         if (!text) {
           showToast('请先写下几句食评');
           return;
         }
+        const userName = (userInput && userInput.value.trim()) ? userInput.value.trim() : '终末地的管理员';
         const newReview = {
           id: 'u-' + Date.now(),
-          user: '终末地的管理员',
+          user: userName,
           sig: '源石会开辟道路。',
           score: selectedRate,
           time: '刚刚',
@@ -947,6 +959,7 @@
         REVIEWS.unshift(newReview);
         lastPostedReview = newReview;
         input.value = '';
+        if (userInput) userInput.value = '';
         // 自动切回“按时间”排序，确保管理员刚发布的评论立刻显示在普通评语第一位
         currentReviewSort = 'time';
         document.querySelectorAll('.sort-tab').forEach(b => {
@@ -1321,6 +1334,27 @@
           showToast('已复制坐标：' + text);
         });
       }
+    });
+
+    // 首屏资源加载完成后，在后台静默预加载所有折叠菜品与神秘菜品的雪碧图/单图
+    window.addEventListener('load', () => {
+      const preloadUrls = [
+        './QQ截图20261230010105.png',
+        './QQ截图20261230013937.png',
+        './QQ截图20261230013958.png',
+        './QQ截图20261230020703.png',
+        './QQ截图20261230020714.png',
+        './ScreenShot_2026-12-30_030730_457.png',
+        './ScreenShot_2026-12-30_030943_331.png',
+        './ScreenShot_2026-12-30_031211_147.png',
+        './ScreenShot_2026-12-30_031438_111.png'
+      ];
+      setTimeout(() => {
+        preloadUrls.forEach((url) => {
+          const img = new Image();
+          img.src = url;
+        });
+      }, 300);
     });
   </script>
 </body>
