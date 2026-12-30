@@ -281,6 +281,18 @@
 
         <!-- 评语列表 -->
         <div class="lg:col-span-8 space-y-3">
+          <!-- 评论排序栏（仅作用于普通食客评论，老饕精选固定置顶） -->
+          <div class="flex items-center justify-between gap-2 flex-wrap px-1">
+            <div class="flex items-center gap-1.5 text-[11px] text-[#6E5C52]">
+              <img src="./QQ截图20261231002724.png" alt="老饕标记" class="w-4 h-4 rounded-sm object-cover border border-[#D4A853]/70" />
+              <span>老饕精选已置顶 · 以下排序仅作用于普通食客留评</span>
+            </div>
+            <div id="review-sort-tabs" class="flex items-center gap-1.5">
+              <button data-sort="time" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#8E1F1A] text-[#F8F3E8] shadow-sm transition">按时间</button>
+              <button data-sort="score" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition">按评分</button>
+              <button data-sort="likes" class="sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition">按点赞</button>
+            </div>
+          </div>
           <div id="reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           <div class="text-center pt-1">
             <button id="toggle-reviews-btn" class="px-6 py-2 rounded-full bg-white border border-[#D4A853]/70 text-[#8E1F1A] text-xs font-medium shadow-sm hover:bg-[#8E1F1A]/5 active:scale-95 transition">
@@ -342,9 +354,6 @@
           将「缘缘庄 · 武陵食录」分享给好友，共赏五十七道烟火珍馐。
         </p>
 
-        <!-- 自动识别微信/QQ/QQ空间内置浏览器提示 -->
-        <div id="share-env-tip" class="hidden px-3 py-2 rounded-xl bg-[#8E1F1A]/8 border border-[#D4A853]/60 text-[11px] text-[#8E1F1A] leading-relaxed"></div>
-
         <!-- 我的最爱菜品选择 -->
         <div>
           <label for="share-fav-dish" class="block text-[11px] font-serif-sc text-[#6E4B2A] mb-1">选择「我的最爱」（附带专属推荐语）：</label>
@@ -385,6 +394,13 @@
           </button>
           <button id="share-native-btn" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#8E1F1A] to-[#C43A2E] text-[#F8F3E8] text-xs font-medium border border-[#D4A853]/70 shadow active:scale-95 transition">
             系统分享
+          </button>
+        </div>
+
+        <!-- 发布评论后可见：生成并保存评论图片 -->
+        <div id="share-review-img-wrap" class="hidden pt-1">
+          <button id="share-review-img-btn" class="w-full py-2.5 rounded-2xl bg-[#FDF9F0] border border-[#D4A853] text-[#6E4B2A] text-xs font-serif-sc font-bold tracking-wider hover:bg-[#F5E6C4]/60 active:scale-95 transition">
+            生成并保存我的评论图片
           </button>
         </div>
       </div>
@@ -545,16 +561,96 @@
     ];
 
     const REVIEWS = [
-      { user: '武陵过客', score: 5, time: '2天前', text: '推开缘缘庄的卷轴瞬间就被氛围感击中了，簇锦豆腐羹鲜得眉毛都要掉了！', likes: 24 },
-      { user: '青衫食仙', score: 5, time: '3天前', text: '老麻抄手和游人酒绝配，烟火钱花得明明白白，下回还来打卡。', likes: 19 },
-      { user: '甜食控阿满', score: 5, time: '5天前', text: '红蕊奶酪蛋糕和雪纱蛋黄月饼都很惊艳，甜而不腻。', likes: 15 },
-      { user: '画卷旅人', score: 4, time: '1周前', text: '缘缘菜饭香气扑鼻，环境安静雅致，唯一缺点是太火了容易抢不到座。', likes: 11 },
-      { user: '勇气试吃员', score: 5, time: '1周前', text: '鼓起勇气点了“叙拉古人的愤怒”，吃完只能说……太有记忆点了！', likes: 32 },
-      { user: '小刻爱吃蜜饼', score: 5, time: '2周前', text: '蜜饼山超好吃！一次能吃三座！', likes: 27 },
-      { user: '清茶淡饭', score: 5, time: '2周前', text: '潮前龙井回甘极佳，配上一份糯米凉糕，坐一下午都嫌短。', likes: 9 },
-      { user: '北风刀客', score: 4, time: '3周前', text: '界龙肉卷分量十足，吃完浑身暖和。', likes: 8 },
-      { user: '烟火人间', score: 5, time: '1个月前', text: '没想到游戏里的味道也能做得这么地道，值得五颗星！', likes: 14 },
-      { user: '神秘食评家', score: 5, time: '1个月前', text: '东方馅挂炒饭确实名不虚传，建议亲自来体验。', likes: 21 }
+      // ===== 老饕精选（固定置顶 · 终末地世界观原创 · 6条） =====
+      {
+        id: 'lt-1',
+        featured: true,
+        recommend: '簇锦豆腐羹',
+        user: '帝江号后勤总管',
+        sig: '“源石精炼可以等，热饭不能凉。”',
+        score: 5,
+        time: '1天前',
+        ts: 1735574400,
+        text: '刚带队从荒芜的旧厂区巡检回来，甲胄上还沾着灰，进庄喝上这一口簇锦豆腐羹，整个人从胃暖到指尖。火候极稳，鲜而不腻，比压缩口粮强出一百个协议核心！',
+        likes: 128
+      },
+      {
+        id: 'lt-2',
+        featured: true,
+        recommend: '界龙肉卷',
+        user: '四号谷地勘探员',
+        sig: '“测绘棒还在转，先啃一口肉卷压压惊。”',
+        score: 5,
+        time: '2天前',
+        ts: 1735488000,
+        text: '在谷地边缘跑了三天外勤，能量条早见底了。这道界龙肉卷酥皮扎实、肉馅滚烫，一口下去直接把今天的疲劳值清零。强烈建议把边缘据点的补给单换成这个。',
+        likes: 112
+      },
+      {
+        id: 'lt-3',
+        featured: true,
+        recommend: '潮前龙井',
+        user: '佩丽卡茶话会常客',
+        sig: '“工单可以积压，茶香不能散。”',
+        score: 5,
+        time: '4天前',
+        ts: 1735315200,
+        text: '在武陵城难得寻到一处能把节奏放慢下来的画卷小馆。潮前龙井茶汤清亮、回甘极正，配一份糯米凉糕坐一下午，连最头疼的调度报表都顺眼了不少。',
+        likes: 96
+      },
+      {
+        id: 'lt-4',
+        featured: true,
+        recommend: '叙拉古人的愤怒',
+        user: '终末地协议厨神',
+        sig: '“没有什么食材不能放进合成台，如果有，就多放点辣椒。”',
+        score: 5,
+        time: '5天前',
+        ts: 1735228800,
+        text: '作为试遍塔卫二所有奇奇怪怪料理的食评老饕，我宣布这道「叙拉古人的愤怒」绝对是心理防线终极测试——第一口怀疑人生，第二口居然越吃越上头！勇者必点。',
+        likes: 154
+      },
+      {
+        id: 'lt-5',
+        featured: true,
+        recommend: '福寿全',
+        user: '武陵商队老掌柜',
+        sig: '“舟车万里，唯此一瓯。”',
+        score: 5,
+        time: '1周前',
+        ts: 1735056000,
+        text: '汤清味厚，火候纯熟。启盖而香溢满堂，诚为武陵绝品，值此烟火钱也。',
+        likes: 103
+      },
+      {
+        id: 'lt-6',
+        featured: true,
+        recommend: '东方馅挂炒饭',
+        user: '神秘档案研究员',
+        sig: '“根据现场残留气味分析，该物质具有极高成瘾性。”',
+        score: 5,
+        time: '2周前',
+        ts: 1734451200,
+        text: '外观自带一层仿佛未解密档案般的打码质感，原本以为是实验事故产物，没想到翻拌匀了竟然粒粒分明、香气诡谲又迷人。已列入重点复购观测名单。',
+        likes: 139
+      },
+
+      // ===== 普通食客评论（含原有 10 条 + 新增评价与少量差评） =====
+      { id: 'r-1', user: '武陵过客', sig: '“路过画卷，顺便蹭碗热汤。”', score: 5, time: '2天前', ts: 1735484400, text: '推开缘缘庄的卷轴瞬间就被氛围感击中了，簇锦豆腐羹鲜得眉毛都要掉了！', likes: 24 },
+      { id: 'r-2', user: '青衫食仙', sig: '“有酒有肉，便是好江湖。”', score: 5, time: '3天前', ts: 1735398000, text: '老麻抄手和游人酒绝配，烟火钱花得明明白白，下回还来打卡。', likes: 19 },
+      { id: 'r-3', user: '甜食控阿满', sig: '“糖分即正义。”', score: 5, time: '5天前', ts: 1735225200, text: '红蕊奶酪蛋糕和雪纱蛋黄月饼都很惊艳，甜而不腻。', likes: 15 },
+      { id: 'r-4', user: '画卷旅人', sig: '“慢游塔卫二第42天。”', score: 4, time: '1周前', ts: 1735052400, text: '缘缘菜饭香气扑鼻，环境安静雅致，唯一缺点是太火了容易抢不到座。', likes: 11 },
+      { id: 'r-5', user: '勇气试吃员', sig: '“别人不敢点的我先上。”', score: 5, time: '1周前', ts: 1735048800, text: '鼓起勇气点了“叙拉古人的愤怒”，吃完只能说……太有记忆点了！', likes: 32 },
+      { id: 'r-6', user: '小刻爱吃蜜饼', sig: '“蜜饼！还要蜜饼！”', score: 5, time: '2周前', ts: 1734447600, text: '蜜饼山超好吃！一次能吃三座！', likes: 27 },
+      { id: 'r-7', user: '清茶淡饭', sig: '“一壶清茶消长昼。”', score: 5, time: '2周前', ts: 1734444000, text: '潮前龙井回甘极佳，配上一份糯米凉糕，坐一下午都嫌短。', likes: 9 },
+      { id: 'r-8', user: '北风刀客', sig: '“大口吃肉，快意恩仇。”', score: 4, time: '3周前', ts: 1733839200, text: '界龙肉卷分量十足，吃完浑身暖和。', likes: 8 },
+      { id: 'r-9', user: '烟火人间', sig: '“人间有味是清欢。”', score: 5, time: '1个月前', ts: 1733061600, text: '没想到游戏里的味道也能做得这么地道，值得五颗星！', likes: 14 },
+      { id: 'r-10', user: '神秘食评家', sig: '“只吃有故事的菜。”', score: 5, time: '1个月前', ts: 1733058000, text: '东方馅挂炒饭确实名不虚传，建议亲自来体验。', likes: 21 },
+      { id: 'r-11', user: '荒野搬砖工', sig: '“搬完这车源石就去干饭。”', score: 3, time: '6小时前', ts: 1735617600, text: '番茄炒蛋和红椒土豆丝挺下饭，就是饭点排队等得有点久，赶时间的干员建议错峰来。', likes: 6 },
+      { id: 'r-12', user: '怕辣星人小陈', sig: '“微辣已经是我的极限了！”', score: 2, time: '4天前', ts: 1735311600, text: '老麻抄手真的太麻太辣了，喝了两碗大碗碎茶才缓过来，不能吃辣的朋友慎点……', likes: 18 },
+      { id: 'r-13', user: '挑剔的糕点师', sig: '“甜度必须精确到克。”', score: 2, time: '10天前', ts: 1734793200, text: '小刻的蜜饼山对我来说实在是甜到发齁，吃两块就腻了，可能只适合重度甜食爱好者。', likes: 13 },
+      { id: 'r-14', user: '夜班值守员', sig: '“深夜巡逻，靠热汤续命。”', score: 4, time: '12小时前', ts: 1735596000, text: '酸辣汤配肉包子夜宵满分，要是能通宵营业就更好了。', likes: 16 },
+      { id: 'r-15', user: '鳞肉爱好者', sig: '“无鳞肉不欢。”', score: 5, time: '8天前', ts: 1734966000, text: '糖醋宝鳞和酸菜鳞肉各有千秋，鱼肉嫩得没话说，推荐拼桌全点一遍！', likes: 22 }
     ];
 
     const CATEGORIES = ['全部', '汤羹', '甜品', '菜肴', '主食', '饮品', '？？？'];
@@ -562,6 +658,8 @@
     let showAllDishes = false;
     let showAllReviews = false;
     let selectedRate = 5;
+    let currentReviewSort = 'time'; // time | score | likes
+    let lastPostedReview = null; // 记录最新发布的评论，用于生成分享图片
 
     // 微调模式状态
     let debugMode = false;
@@ -688,34 +786,73 @@
     }
 
     function renderReviews() {
-      const list = showAllReviews ? REVIEWS : REVIEWS.slice(0, 4);
+      const featuredList = REVIEWS.filter(r => r.featured);
+      const normalList = REVIEWS.filter(r => !r.featured);
+
+      // 按当前选择的维度排序普通评论（老饕精选不受影响）
+      const sortedNormal = [...normalList].sort((a, b) => {
+        if (currentReviewSort === 'score') return b.score - a.score || (b.ts || 0) - (a.ts || 0);
+        if (currentReviewSort === 'likes') return b.likes - a.likes || (b.ts || 0) - (a.ts || 0);
+        return (b.ts || 0) - (a.ts || 0);
+      });
+
+      const visibleNormal = showAllReviews ? sortedNormal : sortedNormal.slice(0, 4);
+      const displayList = [...featuredList, ...visibleNormal];
+
       const wrap = document.getElementById('reviews-list');
-      wrap.innerHTML = list.map((r, idx) => `
-        <div class="rounded-2xl bg-white/90 border border-[#D4A853]/40 p-4 space-y-2 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#2B211B]">${r.user}</span>
-            <span class="text-[10px] text-[#8E7D72]">${r.time}</span>
+      wrap.innerHTML = displayList.map((r) => {
+        const isFeat = !!r.featured;
+        const cardCls = isFeat
+          ? 'rounded-2xl bg-gradient-to-br from-[#FFF9EB] to-[#F7E6C4] border-2 border-[#D4A853] p-4 space-y-2 shadow-md relative'
+          : 'rounded-2xl bg-white/90 border border-[#D4A853]/40 p-4 space-y-2 shadow-sm';
+
+        const featBadge = isFeat
+          ? `<div class="flex items-center justify-between gap-2 pb-1 border-b border-[#D4A853]/40">
+               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#8E1F1A] text-[#FCE8B2] text-[10px] font-serif-sc font-bold tracking-wider">
+                 <img src="./QQ截图20261231002724.png" alt="老饕精选" class="w-3.5 h-3.5 rounded-sm object-cover" />
+                 老饕精选 · 置顶
+               </span>
+               <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#C43A2E]/10 text-[#8E1F1A] border border-[#C43A2E]/25 font-medium">
+                 推荐：${r.recommend}
+               </span>
+             </div>`
+          : '';
+
+        return `
+        <div class="${cardCls}">
+          ${featBadge}
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#2B211B]">${r.user}</div>
+              <div class="text-[10px] text-[#8E7D72] italic mt-0.5 truncate">${r.sig || '“来缘缘庄一游。”'}</div>
+            </div>
+            <span class="text-[10px] text-[#8E7D72] shrink-0">${r.time}</span>
           </div>
           <div class="flex items-center gap-0.5">${Array.from({ length: 5 }, (_, i) => createCustomStarSVG(14, i < r.score)).join('')}</div>
           <p class="text-xs text-[#4A3C34] leading-relaxed">${r.text}</p>
           <div class="flex justify-end">
-            <button data-like="${idx}" class="like-btn text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE8D8] text-[#6E5C52] hover:bg-[#8E1F1A]/10 hover:text-[#8E1F1A] transition">
+            <button data-like-id="${r.id}" class="like-btn text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE8D8] text-[#6E5C52] hover:bg-[#8E1F1A]/10 hover:text-[#8E1F1A] transition">
               赞 ${r.likes}
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       wrap.querySelectorAll('.like-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.like);
-          REVIEWS[idx].likes += 1;
-          renderReviews();
+          const target = REVIEWS.find(item => item.id === btn.dataset.likeId);
+          if (target) {
+            target.likes += 1;
+            renderReviews();
+          }
         });
       });
 
       const toggleBtn = document.getElementById('toggle-reviews-btn');
-      toggleBtn.textContent = showAllReviews ? '收起部分评语' : `展开全部评语（共 ${REVIEWS.length} 条）`;
+      toggleBtn.textContent = showAllReviews
+        ? '收起部分普通评语'
+        : `展开全部评语（普通食客共 ${normalList.length} 条）`;
     }
 
     // ===== 3. 音频系统（无淡入淡出，直接原音量播放） =====
@@ -775,6 +912,20 @@
         renderReviews();
       });
 
+      // 评论排序按钮切换
+      document.querySelectorAll('.sort-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentReviewSort = btn.dataset.sort;
+          document.querySelectorAll('.sort-tab').forEach(b => {
+            const active = b.dataset.sort === currentReviewSort;
+            b.className = active
+              ? 'sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#8E1F1A] text-[#F8F3E8] shadow-sm transition'
+              : 'sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition';
+          });
+          renderReviews();
+        });
+      });
+
       // 发布评论
       document.getElementById('submit-review-btn').addEventListener('click', () => {
         const input = document.getElementById('review-input');
@@ -783,11 +934,30 @@
           showToast('请先写下几句食评');
           return;
         }
-        REVIEWS.unshift({ user: '新入庄食客', score: selectedRate, time: '刚刚', text, likes: 0 });
+        const newReview = {
+          id: 'u-' + Date.now(),
+          user: '终末地的管理员',
+          sig: '源石会开辟道路。',
+          score: selectedRate,
+          time: '刚刚',
+          ts: Math.floor(Date.now() / 1000),
+          text,
+          likes: 0
+        };
+        REVIEWS.unshift(newReview);
+        lastPostedReview = newReview;
         input.value = '';
+        // 自动切回“按时间”排序，确保管理员刚发布的评论立刻显示在普通评语第一位
+        currentReviewSort = 'time';
+        document.querySelectorAll('.sort-tab').forEach(b => {
+          const active = b.dataset.sort === 'time';
+          b.className = active
+            ? 'sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#8E1F1A] text-[#F8F3E8] shadow-sm transition'
+            : 'sort-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#D4A853]/50 text-[#4A3C34] hover:bg-[#8E1F1A]/5 transition';
+        });
         renderRatingSummary();
         renderReviews();
-        showToast('评语已落笔发布');
+        showToast('评语已落笔发布，点击底部「分享」可保存评论图片');
       });
 
       // 仿 APP 底部固定栏交互（收藏 / 打卡 / 分享 / 回顶）
@@ -838,39 +1008,96 @@
       const shareCopyBtn = document.getElementById('share-copy-btn');
       const shareNativeBtn = document.getElementById('share-native-btn');
       const shareFavSelect = document.getElementById('share-fav-dish');
-      const shareEnvTip = document.getElementById('share-env-tip');
+      const shareReviewImgWrap = document.getElementById('share-review-img-wrap');
+      const shareReviewImgBtn = document.getElementById('share-review-img-btn');
 
-      // 识别当前是否处于 微信 / QQ / QQ空间 内置浏览器
-      const ua = navigator.userAgent || '';
-      const isWeChat = /MicroMessenger/i.test(ua);
-      const isQZone = /Qzone/i.test(ua);
-      const isQQ = !isWeChat && /\bQQ\//i.test(ua);
+      // 使用 Canvas 绘制国风评论卡片并下载为 PNG
+      const generateAndDownloadReviewImage = (review) => {
+        const canvas = document.createElement('canvas');
+        const W = 720;
+        const H = 520;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
 
-      const updateShareEnvUI = () => {
-        if (!shareModal || !shareEnvTip) return;
-        shareModal.querySelectorAll('.share-platform-btn').forEach(b => {
-          b.classList.remove('ring-2', 'ring-[#8E1F1A]', 'bg-[#FFF3E0]');
-        });
-        let tip = '';
-        let highlight = '';
-        if (isWeChat) {
-          tip = '检测到你在 微信 内打开：已为你自动复制文案，点击下方「微信」或右上角「···」即可直接发送给好友。';
-          highlight = 'wechat';
-        } else if (isQZone) {
-          tip = '检测到你在 QQ空间 内打开：可直接点击下方「QQ空间」或右上角「···」分享到空间。';
-          highlight = 'qzone';
-        } else if (isQQ) {
-          tip = '检测到你在 QQ 内打开：可直接点击下方「QQ」或右上角「···」发送给好友。';
-          highlight = 'qq';
+        // 背景渐变（暖杏宣纸）
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#FFFBF2');
+        bgGrad.addColorStop(1, '#F3E3C6');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 外框与内框（宫墙红 + 流光金）
+        ctx.strokeStyle = '#8E1F1A';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(20, 20, W - 40, H - 40);
+        ctx.strokeStyle = '#D4A853';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(32, 32, W - 64, H - 64);
+
+        // 顶部标题
+        ctx.fillStyle = '#8E1F1A';
+        ctx.font = 'bold 28px "Noto Serif SC", serif';
+        ctx.fillText('宏味指南 · 缘缘庄', 58, 86);
+        ctx.fillStyle = '#8E7D72';
+        ctx.font = '18px "Inter", sans-serif';
+        ctx.fillText('食客留墨纪念卡', W - 196, 84);
+
+        // 分割线
+        ctx.strokeStyle = '#D4A853';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(58, 108);
+        ctx.lineTo(W - 58, 108);
+        ctx.stroke();
+
+        // ID、签名与星级
+        ctx.fillStyle = '#2B211B';
+        ctx.font = 'bold 24px "Inter", sans-serif';
+        ctx.fillText(review.user, 58, 154);
+
+        ctx.fillStyle = '#8E7D72';
+        ctx.font = 'italic 16px "Inter", sans-serif';
+        ctx.fillText(review.sig, 58, 182);
+
+        const stars = '★'.repeat(review.score) + '☆'.repeat(5 - review.score);
+        ctx.fillStyle = '#FF4D00';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.fillText(stars, W - 188, 156);
+
+        // 评论正文自动换行
+        ctx.fillStyle = '#3A2E27';
+        ctx.font = '22px "Noto Serif SC", serif';
+        const maxWidth = W - 116;
+        const lineHeight = 36;
+        let line = '';
+        let y = 240;
+        for (const ch of review.text) {
+          const testLine = line + ch;
+          if (ctx.measureText(testLine).width > maxWidth) {
+            ctx.fillText(line, 58, y);
+            line = ch;
+            y += lineHeight;
+            if (y > 410) {
+              line += '…';
+              break;
+            }
+          } else {
+            line = testLine;
+          }
         }
-        if (tip) {
-          shareEnvTip.textContent = tip;
-          shareEnvTip.classList.remove('hidden');
-          const targetBtn = shareModal.querySelector(`.share-platform-btn[data-share-platform="${highlight}"]`);
-          if (targetBtn) targetBtn.classList.add('ring-2', 'ring-[#8E1F1A]', 'bg-[#FFF3E0]');
-        } else {
-          shareEnvTip.classList.add('hidden');
-        }
+        ctx.fillText(line, 58, y);
+
+        // 底部落款
+        ctx.fillStyle = '#8E7D72';
+        ctx.font = '15px "Inter", sans-serif';
+        ctx.fillText(`留评时间：${review.time}  ·  武陵城神秘画卷`, 58, H - 56);
+
+        const link = document.createElement('a');
+        link.download = `缘缘庄食评_${review.user}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('评论图片已生成并开始保存');
       };
 
       // 自动填充「我的最爱」菜品下拉框（读取当前 DISHES 全部菜品）
@@ -915,89 +1142,17 @@
 
       if (btnShare && shareModal) {
         btnShare.addEventListener('click', () => {
-          updateShareEnvUI();
+          if (shareReviewImgWrap) {
+            shareReviewImgWrap.classList.toggle('hidden', !lastPostedReview);
+          }
           shareModal.classList.remove('hidden');
           shareModal.classList.add('flex');
         });
       }
-      if (closeShareModalBtn) {
-        closeShareModalBtn.addEventListener('click', closeShareModal);
-      }
-      if (shareModal) {
-        shareModal.addEventListener('click', (e) => {
-          if (e.target === shareModal) closeShareModal();
-        });
-        shareModal.querySelectorAll('.share-platform-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const p = btn.dataset.sharePlatform;
-            const d = getShareData();
-            const encodedUrl = encodeURIComponent(d.url);
-            const encodedTitle = encodeURIComponent(d.title);
-            const encodedText = encodeURIComponent(d.text);
-
-            if (p === 'qq') {
-              copyShareText(isQQ ? '已复制推荐语，请点右上角「···」发送给 QQ 好友' : '已复制分享文案，正在打开 QQ 分享');
-              if (!isQQ) {
-                window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
-              }
-            } else if (p === 'qzone') {
-              copyShareText(isQZone ? '已复制推荐语，请点右上角「···」分享至 QQ空间' : '已复制分享文案，正在打开 QQ空间 分享');
-              if (!isQZone) {
-                window.open(`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`, '_blank', 'noopener');
-              }
-            } else if (p === 'wechat') {
-              copyShareText(isWeChat ? '已复制推荐语，请点右上角「···」发送给微信好友' : '已复制文案与链接，请打开微信粘贴分享给好友');
-            } else if (p === 'xhs') {
-              copyShareText('已复制文案与链接，请打开小红书粘贴发布或私信好友');
-            }
-            closeShareModal();
-          });
-        });
-      }
-      if (shareCopyBtn) {
-        shareCopyBtn.addEventListener('click', () => {
-          copyShareText('分享文案与链接已复制');
-          closeShareModal();
-        });
-      }
-      if (shareNativeBtn) {
-        shareNativeBtn.addEventListener('click', async () => {
-          const shareData = getShareData();
-          if (navigator.share) {
-            try {
-              await navigator.share(shareData);
-              closeShareModal();
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-          copyShareText('当前浏览器暂不支持系统分享，已为你复制文案与链接');
-          closeShareModal();
-        });
-      }
-
-      const btnTop = document.getElementById('btn-top');
-      if (btnTop) {
-        btnTop.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-
-      // 关闭弹窗
-      const modal = document.getElementById('dish-modal');
-      const closeModalBtn = document.getElementById('close-modal-btn');
-      if (closeModalBtn && modal) {
-        closeModalBtn.addEventListener('click', () => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        });
-      }
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+      if (shareReviewImgBtn) {
+        shareReviewImgBtn.addEventListener('click', () => {
+          if (lastPostedReview) {
+            generateAndDownloadReviewImage(lastPostedReview);
           }
         });
       }
