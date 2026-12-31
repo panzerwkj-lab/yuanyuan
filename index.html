@@ -805,10 +805,10 @@
       { id: 'dwsc', name: '大碗碎茶', category: '饮品', price: 10, tags: ['茶香'], sprite: 'dish-sprite-d2', pos: '61.45% 50.00%', desc: '实惠大碗碎茶，解腻又提神。' },
 
       // 分类：？？？ 4 道神秘菜品
-      { id: 'slgrdfn', name: '叙拉古人的愤怒', category: '？？？', price: 99, tags: ['危险', '震撼'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030730_457.png', desc: '曾经开设在高卢首都的一家‘正宗叙拉古餐厅’的招牌面食，用浓郁的巧克力酱与源石虫肝制成的酱汁以其独特风味备受高卢贵族好评。但是据说差一点引起叙拉古与高卢的外交冲突。' },
-      { id: 'cspgp', name: '叉烧苹果派', category: '？？？', price: 88, tags: ['咸甜', '酥脆'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030943_331.png', desc: '一位久居龙门的拉特兰美食家，所发明的意想不到的奇妙风味。' },
-      { id: 'xkdmbs', name: '小刻的蜜饼山', category: '？？？', price: 77, tags: ['神秘', '超甜'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031211_147.png', desc: '堆成小山般的焦糖蜜饼，甜度爆表，深受贪吃佩洛的喜爱。' },
-      { id: 'dfxgcf', name: '东方馅挂炒饭', category: '？？？', price: 66, tags: ['金字塔', 'ALL'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031438_111.png', desc: '被指到的人将会来做下一个东方馅挂炒饭！' }
+      { id: 'slgrdfn', name: '叙拉古人的愤怒', category: '？？？', price: 99, tags: ['神秘', '震撼'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030730_457.png', desc: '传说中足以让叙拉古人瞬间失语的神秘组合，挑战你的味蕾极限。' },
+      { id: 'cspgp', name: '叉烧苹果派', category: '？？？', price: 88, tags: ['神秘', '酥脆'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_030943_331.png', desc: '金黄酥皮下竟然同时藏着苹果馅与叉烧肉，意想不到的奇妙风味。' },
+      { id: 'xkdmbs', name: '小刻的蜜饼山', category: '？？？', price: 77, tags: ['神秘', '超甜'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031211_147.png', desc: '堆成小山般的焦糖蜜饼，甜度爆表，深受贪吃小狗的喜爱。' },
+      { id: 'dfxgcf', name: '东方馅挂炒饭', category: '？？？', price: 66, tags: ['金字塔', 'ALL'], sprite: 'dish-sprite-single', img: './ScreenShot_2026-12-30_031438_111.png', desc: '仿佛自带打码滤镜的神秘炒饭，唯有勇者敢于揭开它的真面目。' }
     ];
 
     const REVIEWS = [
@@ -1273,6 +1273,14 @@
           localStorage.setItem('hongwei_checkin', String(checkinCount));
           if (checkinText) checkinText.textContent = `打卡(${checkinCount})`;
           showToast(`缘缘庄打卡成功！累计第 ${checkinCount} 次`);
+        });
+      }
+
+      // 回顶按钮事件
+      const btnTop = document.getElementById('btn-top');
+      if (btnTop) {
+        btnTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
 
